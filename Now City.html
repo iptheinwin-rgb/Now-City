@@ -1,0 +1,3364 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chemical & Personal Care Handbook Pro (1,500 Items • 60 Chemist + 90 Commercial Formulas)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --ok: #16a34a;
+      --ok-bg: #f0fdf4;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Pyidaungsu", "Noto Sans Myanmar", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 80px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #fff;
+      padding: 16px 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    header p {
+      font-size: 0.75rem;
+      opacity: 0.92;
+    }
+
+    .badge-count {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    .search-box {
+      background: var(--card);
+      padding: 12px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e2e8f0;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: var(--text);
+      display: none;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    select.filter-select {
+      flex: 1;
+      min-width: 140px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .az-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .az-btn {
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .az-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .az-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .result-bar {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .chem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .chem-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .chem-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+
+    .chem-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .chem-name { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+    .chem-inci { font-size: 0.76rem; color: var(--muted); margin-bottom: 8px; }
+
+    .tag {
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+    .tag.pc { background: var(--purple-light); color: var(--purple); }
+    .tag.surf { background: #e0f2fe; color: #0369a1; }
+
+    .ph-bar-wrap { margin: 8px 0; }
+    .ph-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .ph-track {
+      height: 8px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #ef4444 0%, #f97316 20%, #eab308 38%, #22c55e 50%, #06b6d4 68%, #3b82f6 84%, #7e22ce 100%);
+      position: relative;
+    }
+    .ph-range-indicator {
+      position: absolute;
+      top: -3px;
+      height: 14px;
+      background: rgba(15, 23, 42, 0.25);
+      border: 2px solid #0f172a;
+      border-radius: 4px;
+    }
+
+    .chem-meta {
+      font-size: 0.8rem;
+      color: #334155;
+      display: grid;
+      gap: 4px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .pc-subnav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+      padding-bottom: 4px;
+    }
+
+    .sub-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-btn.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+    .pc-panel { display: none; }
+    .pc-panel.active { display: block; }
+
+    .info-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 15px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .info-card h2 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 8px 9px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .phase-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+    .phase-a { background: #dbeafe; color: #1e40af; }
+    .phase-b { background: #fef3c7; color: #92400e; }
+    .phase-c { background: #dcfce7; color: #166534; }
+    .phase-d { background: #f3e8ff; color: #6b21a8; }
+
+    .ts-item {
+      border-left: 4px solid var(--warn);
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .ts-title { font-weight: 700; font-size: 0.9rem; color: #92400e; margin-bottom: 4px; }
+    .ts-cause { font-size: 0.82rem; color: #475569; margin-bottom: 4px; }
+    .ts-fix { font-size: 0.83rem; color: #166534; background: var(--ok-bg); padding: 6px 8px; border-radius: 6px; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+    .mini-input {
+      width: 92px;
+      padding: 6px 7px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-align: right;
+      background: #fff;
+    }
+    .mini-input:focus {
+      outline: none;
+      border-color: var(--purple);
+      background: var(--purple-light);
+    }
+    .price-input {
+      width: 90px;
+      padding: 6px 7px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.81rem;
+      text-align: right;
+    }
+
+    .pct-pill {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .lock-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .lock-btn.locked {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger-sm {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .action-toolbar {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .unit-toggle-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .unit-pill {
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .unit-pill.active {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .kpi-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kpi-label { font-size: 0.71rem; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 0.98rem; font-weight: 700; color: var(--primary-dark); margin-top: 2px; }
+
+    .live-lab-strip {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.81rem;
+      color: #4c1d95;
+    }
+
+    .cost-extra-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .alert-box {
+      padding: 11px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      border: 1px solid transparent;
+    }
+    .alert-ok { background: var(--ok-bg); border-color: #86efac; color: #166534; }
+    .alert-warn { background: var(--warn-bg); border-color: #fde68a; color: #92400e; }
+    .alert-danger { background: var(--danger-bg); border-color: #fca5a5; color: #991b1b; }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-content {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 18px;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: #f1f5f9;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .detail-row {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .detail-label {
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .formula-preset-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .preset-btn {
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .variant-pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .variant-btn {
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .variant-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      font-size: 0.84rem;
+    }
+
+    .comm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+    }
+
+    .comm-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    .comm-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .comm-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .comm-ing {
+      font-size: 0.77rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .comm-ing-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .comm-ing-row:last-child {
+      border-bottom: none;
+    }
+
+    .comm-wt-badge {
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      font-size: 0.75rem;
+    }
+
+    @media print {
+      header, .nav-tabs, .action-toolbar, .formula-preset-btns, .variant-pill-row, .unit-toggle-bar, .btn-primary, .btn-secondary, .btn-accent, .btn-purple, .btn-danger-sm {
+        display: none !important;
+      }
+      body { background: #fff; padding-bottom: 0; }
+      .info-card { box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>Chemical & Personal Care Handbook Pro</h1>
+      <p>1,500 Items • 60 Chemist + 90 Commercial Formulas • g/kg → % • Auto Water • Cost & Backup</p>
+    </div>
+    <span class="badge-count" id="totalCountBadge">1,500 Items • 60 + 90 Formulas</span>
+  </div>
+  <div class="nav-tabs">
+    <button type="button" class="tab-btn active" onclick="switchTab('database', this)">🧪 Raw Materials DB</button>
+    <button type="button" class="tab-btn" onclick="switchTab('personal-care', this)">🧴 Personal Care Guide</button>
+    <button type="button" class="tab-btn" onclick="switchTab('formulator', this)">⚖️ Simple Formulator (g/kg → %)</button>
+    <button type="button" class="tab-btn" onclick="switchTab('lab-tools', this)">🧮 Active & Neutralize</button>
+    <button type="button" class="tab-btn" onclick="switchTab('batch-qc', this)">📋 Batch & QC Log</button>
+    <button type="button" class="tab-btn" onclick="switchTab('compatibility', this)">⚡ Compatibility (5)</button>
+    <button type="button" class="tab-btn" onclick="switchTab('simple-formulas-90', this)">🧪 Simple Formulas (90)</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- TAB 1: RAW MATERIALS DATABASE -->
+  <section id="tab-database" class="tab-section active">
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="ရှာရန်: CAS no, anionic, non-ionic, amphoteric, cationic, goat milk, pomegranate, esterquat, sauce..." oninput="scheduleFilterChemicals()" />
+        <button type="button" class="clear-btn" id="clearSearchBtn" onclick="clearSearch()">✕</button>
+      </div>
+      <div class="filter-row">
+        <select id="categoryFilter" class="filter-select" onchange="scheduleFilterChemicals()">
+          <option value="ALL">All 26 Groups (အုပ်စုအားလုံး)</option>
+          <option value="Anionic Surfactant">Anionic Surfactant (အိုင်းယွန်းအနုတ် ဆပ်ပြာဓာတ်)</option>
+          <option value="Non-Ionic Surfactant">Non-Ionic Surfactant (လျှပ်စစ်မဲ့ ဆပ်ပြာဓာတ်)</option>
+          <option value="Amphoteric Surfactant">Amphoteric Surfactant (နှစ်ဖက်စွယ် အမြှုပ်ထိန်း)</option>
+          <option value="Cationic Surfactant">Cationic Surfactant (အိုင်းယွန်းအပေါင်း ပျော့ဆေးဓာတ်)</option>
+          <option value="Home Care">Home Care (အိမ်တွင်းသုံး)</option>
+          <option value="Personal Care">Personal Care (တစ်ကိုယ်ရည်သုံး)</option>
+          <option value="Body Care">Body Care (ခန္ဓာကိုယ်ထိန်း)</option>
+          <option value="Hair Care">Hair Care (ဆံပင်ထိန်း)</option>
+          <option value="Face Care">Face Care (မျက်နှာထိန်း)</option>
+          <option value="Sauce & Food">Sauce & Food (ဆော့စ်နှင့် အစားအသောက်)</option>
+          <option value="Preservative">Preservative (ကြာရှည်ခံ)</option>
+          <option value="Thickening">Thickening (ပျစ်စေသော)</option>
+          <option value="Binding">Binding (ပေါင်းစည်းစေသော)</option>
+          <option value="Emulsifier">Emulsifier (ဆီ/ရေ ရောစပ်)</option>
+          <option value="Chelating Agent">Chelating Agent (သတ္တုထိန်းညှိ)</option>
+          <option value="Acid">Acid (အက်ဆစ်)</option>
+          <option value="Base">Base (ဘေ့စ် / အယ်ကာလီ)</option>
+          <option value="Humectant">Humectant (အစိုဓာတ်ထိန်း)</option>
+          <option value="Emollient">Emollient (အသားအရေ နူးညံ့စေသော)</option>
+          <option value="Solvent">Solvent (ပျော်ရည်)</option>
+          <option value="Antioxidant">Antioxidant (ဓာတ်တိုးကာကွယ်)</option>
+          <option value="UV Filter">UV Filter (နေရောင်ကာ)</option>
+          <option value="pH Adjuster">pH Adjuster (pH ချိန်ညှိ)</option>
+          <option value="Filler & Builder">Filler & Builder (ဖြည့်/အားဖြည့်)</option>
+          <option value="Fragrance & Essential Oil">Fragrance & Essential Oil (ရနံ့/ဆီအနှစ်)</option>
+          <option value="Pigment & Dye">Pigment & Dye (အရောင်ခြယ်)</option>
+        </select>
+        <select id="phFilter" class="filter-select" onchange="scheduleFilterChemicals()">
+          <option value="ALL">All pH Ranges (pH အားလုံး)</option>
+          <option value="ACID">Acidic Stable (pH &lt; 5.5)</option>
+          <option value="NEUTRAL">Skin / Neutral (pH 5.5 – 8.0)</option>
+          <option value="ALKALINE">Alkaline Stable (pH &gt; 8.0)</option>
+        </select>
+        <select id="sortOrder" class="filter-select" onchange="scheduleFilterChemicals()">
+          <option value="DEFAULT">Default Order</option>
+          <option value="AZ">A → Z (Alphabetical)</option>
+          <option value="ZA">Z → A (Reverse Alphabetical)</option>
+        </select>
+      </div>
+      <div class="az-bar" id="azBar" aria-label="A to Z filter"></div>
+    </div>
+
+    <div id="resultCountBar" class="result-bar"></div>
+    <div id="chemGrid" class="chem-grid"></div>
+  </section>
+
+  <!-- TAB 2: PERSONAL CARE GUIDE -->
+  <section id="tab-personal-care" class="tab-section">
+    <div class="pc-subnav">
+      <button type="button" class="sub-btn active" onclick="switchPcSub('pc-categories', this)">1. ကုန်ကြမ်း အုပ်စု (၅) စု</button>
+      <button type="button" class="sub-btn" onclick="switchPcSub('pc-phases', this)">2. Phase A–D ထည့်သွင်းပုံ</button>
+      <button type="button" class="sub-btn" onclick="switchPcSub('pc-troubleshoot', this)">3. ပြဿနာ ဖြေရှင်းနည်း</button>
+    </div>
+
+    <div id="pc-categories" class="pc-panel active">
+      <div class="info-card">
+        <h2>🧴 Emulsifiers & Solubilizers (ဆီနှင့် ရေ ရောစပ်ပေးသော ပစ္စည်းများ)</h2>
+        <p style="font-size:0.83rem; color:var(--muted);">Cream, Lotion နှင့် Hair Cream များတွင် ဆီနှင့်ရေ မကွဲထွက်စေရန် HLB Value နှင့် အပူချိန်ကို မှန်ကန်စွာ ချိန်ညှိရပါမည်။</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ကုန်ကြမ်းအမည်</th>
+                <th>HLB / Type</th>
+                <th>Process Temp & Usage</th>
+                <th>အဓိက မှတ်ချက်</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Emulsifying Wax NF</strong></td>
+                <td>HLB ~10–12 (O/W)</td>
+                <td>70°C–75°C (2% – 8%)</td>
+                <td>Cream/Lotion အခြေခံအတွက် အတည်ငြိမ်ဆုံး self-emulsifying wax ဖြစ်သည်။</td>
+              </tr>
+              <tr>
+                <td><strong>Glyceryl Stearate + PEG-100 Stearate</strong></td>
+                <td>HLB ~11.0 (O/W)</td>
+                <td>70°C–75°C (1.5% – 5%)</td>
+                <td>Electrolyte (ဆား/Active) ပါဝင်မှု များသော Lotion များတွင် တည်ငြိမ်မှု မြင့်မားသည်။</td>
+              </tr>
+              <tr>
+                <td><strong>Cetearyl Alcohol</strong></td>
+                <td>Co-emulsifier / Thickener</td>
+                <td>65°C–70°C (1% – 5%)</td>
+                <td>Cream ကို ပျစ်စေပြီး အသားအရေ နူးညံ့စေသည် (တစ်မျိုးတည်းဖြင့် Emulsify မလုပ်နိုင်ပါ)။</td>
+              </tr>
+              <tr>
+                <td><strong>Polysorbate 20 / 80</strong></td>
+                <td>HLB 16.7 / 15.0 (Solubilizer)</td>
+                <td>Room Temp (0.5% – 5%)</td>
+                <td>Toner, Mist, Serum များတွင် Fragrance/Essential Oil အနည်းငယ်ကို ရေထဲ ကြည်လင်စွာ ပျော်ဝင်စေသည်။</td>
+              </tr>
+              <tr>
+                <td><strong>PEG-40 Hydrogenated Castor Oil</strong></td>
+                <td>HLB 14–16 (Solubilizer)</td>
+                <td>Room / Warm (0.5% – 4%)</td>
+                <td>ရေမွှေးနှင့် အဆီအနှစ်များကို Gel / Toner ထဲတွင် အမြှုပ်နည်းနည်းဖြင့် ပျော်ဝင်စေသည်။</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h2>💧 Humectants & Skin/Hair Actives (အစိုဓာတ်ထိန်းနှင့် အကျိုးပြု ပစ္စည်းများ)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Active အမည်</th>
+                <th>Optimal pH</th>
+                <th>ထည့်သွင်းရမည့် အဆင့်</th>
+                <th>သတိပြုရန် အချက်</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Niacinamide (Vitamin B3)</strong></td>
+                <td>pH 5.0 – 7.0</td>
+                <td>Cool-down (&lt; 40°C) (2% – 5%)</td>
+                <td>pH 5 အောက် နိမ့်လွန်း/မြင့်လွန်းပါက Nicotinic acid အဖြစ် ပြောင်းကာ အသားအရေ နီမြန်းယားယံစေသည်။</td>
+              </tr>
+              <tr>
+                <td><strong>Panthenol (Pro-Vitamin B5)</strong></td>
+                <td>pH 4.0 – 7.0</td>
+                <td>Cool-down (&lt; 40°C) (0.5% – 3%)</td>
+                <td>ဆံသားနှင့် အရေပြား အစိုဓာတ်ထိန်းပေးသည်၊ အပူချိန်မြင့်ပါက အာနိသင် လျော့နည်းနိုင်သည်။</td>
+              </tr>
+              <tr>
+                <td><strong>Allantoin</strong></td>
+                <td>pH 4.0 – 8.0</td>
+                <td>Water Phase (0.1% – 0.5%)</td>
+                <td>ရေအေးတွင် 0.5% အထိသာ ပျော်ဝင်နိုင်သဖြင့် ပိုထည့်ပါက အနည်ကျ/ကြမ်းတမ်းနိုင်သည်။</td>
+              </tr>
+              <tr>
+                <td><strong>Goat Milk Extract / Powder</strong></td>
+                <td>pH 5.0 – 6.8</td>
+                <td>Cool-down (&lt; 40°C) (0.5% – 3%)</td>
+                <td>Lactic acid နှင့် အာဟာရဓာတ်များ ပါဝင်ပြီး အသားအရေ နူးညံ့ချောမွေ့စေသည်။ Chelator & Preservative မှန်ကန်စွာ ထည့်ရမည်။</td>
+              </tr>
+              <tr>
+                <td><strong>Pomegranate Extract (သလဲသီး အဆီအနှစ်)</strong></td>
+                <td>pH 4.5 – 6.5</td>
+                <td>Cool-down (&lt; 40°C) (0.5% – 3%)</td>
+                <td>Antioxidant နှင့် Polyphenols ကြွယ်ဝပြီး အသားအရေ ကြည်လင်တောက်ပစေသည်။ အပူပြင်းချိန် မထည့်ရပါ။</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h2>🌿 Emollients, Oils & Waxes (အသားအရေ နူးညံ့စေသော ဆီနှင့် ဖယောင်းများ)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ကုန်ကြမ်းအမည်</th>
+                <th>အသွင်အပြင် / Feel</th>
+                <th>Melting Point</th>
+                <th>အသုံးပြုပုံ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Caprylic/Capric Triglyceride (CCT)</strong></td>
+                <td>ပေါ့ပါးသည်၊ စေးကပ်မှုမရှိ</td>
+                <td>Liquid</td>
+                <td>အုန်းဆီမှ ထုတ်လုပ်ထားပြီး ဓာတ်တိုးပျက်စီးမှု ခံနိုင်ရည်မြင့်မားသော အခြေခံဆီ ဖြစ်သည်။</td>
+              </tr>
+              <tr>
+                <td><strong>Isopropyl Myristate (IPM)</strong></td>
+                <td>အလွန်ပေါ့ပါးသည် (Dry feel)</td>
+                <td>Liquid</td>
+                <td>Cream/Lotion များ၏ စေးကပ်မှုကို လျှော့ချပေးပြီး အသားထဲ စိမ့်ဝင်မှု မြန်စေသည်။</td>
+              </tr>
+              <tr>
+                <td><strong>Dimethicone (350 cps)</strong></td>
+                <td>ချောမွေ့သည် (Silky slip)</td>
+                <td>Liquid (0.5% – 3%)</td>
+                <td>Cream လိမ်းစဉ် အဖြူအမြှုပ်ထွက်ခြင်း (Soaping effect) ကို ကာကွယ်ပေးသည်။</td>
+              </tr>
+              <tr>
+                <td><strong>Mineral Oil (White Oil)</strong></td>
+                <td>အစိုဓာတ် လုံခြုံစွာ ပိတ်ပေးသည်</td>
+                <td>Liquid</td>
+                <td>Body Lotion, Baby Oil, Hair Cream များတွင် အစိုဓာတ် မဆုံးရှုံးစေရန် အသုံးများသည်။</td>
+              </tr>
+              <tr>
+                <td><strong>Stearic Acid / Beeswax</strong></td>
+                <td>ပျစ်စေသည် / Barrier ဖြစ်စေသည်</td>
+                <td>55°C – 65°C</td>
+                <td>Cream ကို တင်းရင်းပျစ်နှစ်စေပြီး အရေပြားပေါ်တွင် အကာအကွယ် အလွှာ ဖြစ်ပေါ်စေသည်။</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h2>🛡️ Broad-Spectrum Preservatives (ကြာရှည်ခံပစ္စည်းများနှင့် pH ကန့်သတ်ချက်)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Preservative စနစ်</th>
+                <th>Effective pH Window</th>
+                <th>Dosage %</th>
+                <th>သတိပြုရန် အချက်</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Phenoxyethanol + Ethylhexylglycerin</strong></td>
+                <td>pH 3.0 – 10.0</td>
+                <td>0.5% – 1.0%</td>
+                <td>pH အကျယ်ပြန့်ဆုံး အလုပ်လုပ်သည်၊ 60°C အောက်တွင် ထည့်သင့်သည်။ Non-ionic surfactant များလွန်းပါက အာနိသင် အနည်းငယ် လျော့နိုင်သည်။</td>
+              </tr>
+              <tr>
+                <td><strong>Sodium Benzoate + Potassium Sorbate</strong></td>
+                <td>pH &lt; 5.5 (4.0 – 5.2)</td>
+                <td>0.3% – 0.8%</td>
+                <td><strong>pH 5.5 အထက်တွင် အာနိသင် လုံးဝမရှိပါ။</strong> Acidic wash နှင့် Cream များတွင်သာ သုံးရမည်။</td>
+              </tr>
+              <tr>
+                <td><strong>DMDM Hydantoin</strong></td>
+                <td>pH 3.0 – 9.0</td>
+                <td>0.2% – 0.6%</td>
+                <td>Shampoo, Body Wash နှင့် Rinse-off ပစ္စည်းများတွင် ဘက်တီးရီးယား ကာကွယ်ရန် အသုံးများသည်။</td>
+              </tr>
+              <tr>
+                <td><strong>Liquid Germall Plus</strong></td>
+                <td>pH 3.0 – 8.0</td>
+                <td>0.1% – 0.5%</td>
+                <td>50°C အောက်တွင်သာ ထည့်ရမည်။ Anionic/Non-ionic/Cationic အားလုံးနှင့် တွဲဖက်နိုင်သည်။</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h2>☀️ UV Filters & Whitening / Brightening Agents (နေရောင်ကာနှင့် အသားအရေ ကြည်လင်စေသော ပစ္စည်းများ)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ကုန်ကြမ်းအမည်</th>
+                <th>ပျော်ဝင်မှု (Solubility)</th>
+                <th>Optimal pH</th>
+                <th>တည်ငြိမ်မှုနှင့် တွဲဖက်မှု မှတ်ချက်</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Titanium Dioxide / Zinc Oxide</strong></td>
+                <td>Dispersible (Oil/Water grade)</td>
+                <td>pH 5.5 – 8.0</td>
+                <td>Physical UV blocker ဖြစ်သည်။ အဖြူကွက် မကျန်စေရန် Disperse ညီညာစွာ မွှေရမည်။</td>
+              </tr>
+              <tr>
+                <td><strong>Octyl Methoxycinnamate (OMC)</strong></td>
+                <td>Oil-soluble (UVB Filter)</td>
+                <td>pH 5.0 – 8.0</td>
+                <td>Avobenzone နှင့် တွဲသုံးပါက Octocrylene ကဲ့သို့ Photostabilizer ထည့်ပေးရမည်။</td>
+              </tr>
+              <tr>
+                <td><strong>Alpha Arbutin</strong></td>
+                <td>Water-soluble (0.5% – 2%)</td>
+                <td>pH 5.0 – 6.5</td>
+                <td>pH မညီပါက Hydroquinone အဖြစ် ပြိုကွဲပြီး ညိုမည်းတတ်သည်။ EDTA + Vitamin E တွဲသုံးပါ။</td>
+              </tr>
+              <tr>
+                <td><strong>Kojic Acid Dipalmitate</strong></td>
+                <td>Oil-soluble (1% – 3%)</td>
+                <td>pH 5.0 – 7.5</td>
+                <td>ရိုးရိုး Kojic Acid ထက် အလင်းနှင့် အပူဒဏ် ပိုခံနိုင်ပြီး အရောင်ပြောင်းလဲမှု နည်းပါးသည်။</td>
+              </tr>
+              <tr>
+                <td><strong>Vitamin C Derivatives (MAP / SAP)</strong></td>
+                <td>Water-soluble (1% – 5%)</td>
+                <td>pH 6.0 – 7.5</td>
+                <td>L-Ascorbic Acid ထက် ပိုတည်ငြိမ်သော်လည်း Disodium EDTA နှင့် အလင်းပိတ်ဘူး လိုအပ်သည်။</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="pc-phases" class="pc-panel">
+      <div class="info-card">
+        <h2>🧪 Personal Care အခြေခံ ဖော်မြူလာ အဆင့်များ (Formulation Phases A–D)</h2>
+        <p style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">Cream, Lotion, Gel နှင့် Hair Cream များ ပြုလုပ်ရာတွင် အပူချိန်နှင့် ထည့်သွင်းမှု အစီအစဉ် မှန်ကန်မှသာ ဆီနှင့်ရေ မကွဲဘဲ ချောမွေ့တည်ငြိမ်ပါမည်။</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase (အဆင့်)</th>
+                <th>ပါဝင်ပစ္စည်း အုပ်စု</th>
+                <th>ထည့်သွင်းပုံနှင့် သတိပြုရန် အချက်များ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="phase-badge phase-a">Phase A</span><br><strong>Water Phase</strong></td>
+                <td>Deionized Water, Humectants (Glycerin), Chelator (EDTA), Water-soluble Thickeners (HPMC, Xanthan Gum, Carbomer)</td>
+                <td>Gum/Polymer များကို ရေအေးတွင် အလုံးမခဲစေရန် Glycerin ဖြင့် အရင်ဖျော်ပြီး ဖြည်းဖြည်းချင်း ထည့်၍ အပြည့်အဝ Hydrate ဖြစ်အောင် မွှေပါ။</td>
+              </tr>
+              <tr>
+                <td><span class="phase-badge phase-b">Phase B</span><br><strong>Oil Phase</strong></td>
+                <td>Emulsifiers (E-Wax), Fatty Alcohols (Cetyl/Cetearyl Alcohol), Oils (CCT, Mineral Oil), Butters, Oil-soluble UV filters</td>
+                <td>Cream/Lotion ပြုလုပ်ပါက Phase A နှင့် Phase B ကို <strong>70°C–75°C</strong> အထိ သီးခြားစီ အပူပေးပြီးမှ Phase B ကို Phase A ထဲ လောင်းထည့်ကာ Homogenize မွှေပါ။</td>
+              </tr>
+              <tr>
+                <td><span class="phase-badge phase-c">Phase C</span><br><strong>Neutralizer</strong></td>
+                <td>Triethanolamine (TEA), NaOH (10% solution), Citric Acid / Lactic Acid solution</td>
+                <td>Carbomer သုံးပါက pH 5.5–6.5 ရောက်အောင် ချိန်ညှိမှသာ ဂျယ်ပုံစံ ပျစ်လာပါမည်။ အရေပြားသုံးအတွက် နောက်ဆုံး <strong>pH 5.0–6.0</strong> ဝန်းကျင် ထားသင့်ပါသည်။</td>
+              </tr>
+              <tr>
+                <td><span class="phase-badge phase-d">Phase D</span><br><strong>Cool-Down</strong></td>
+                <td>Preservatives, Actives (Niacinamide, Vitamin E, Aloe Vera, Goat Milk, Pomegranate), Fragrance, Essential Oils</td>
+                <td>အပူချိန် <strong>40°C အောက်</strong> ရောက်မှသာ ထည့်ပါ။ အပူချိန်မြင့်ချိန် ထည့်ပါက Active အာနိသင် ပျက်ပြယ်ခြင်း၊ Emulsion ကွဲခြင်းနှင့် အနံ့ပြောင်းခြင်း ဖြစ်တတ်သည်။</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="pc-troubleshoot" class="pc-panel">
+      <div class="info-card">
+        <h2>🔧 Personal Care တွင် အဖြစ်များသော ပြဿနာနှင့် ဖြေရှင်းနည်းများ</h2>
+        <div class="ts-item">
+          <div class="ts-title">1. Soaping Effect (Cream လိမ်းလိုက်လျှင် အဖြူအမြှုပ်များ ထွက်နေခြင်း)</div>
+          <div class="ts-cause"><strong>အကြောင်းရင်း:</strong> Emulsifier ရာခိုင်နှုန်း များလွန်းခြင်း သို့မဟုတ် Cetyl/Cetearyl Alcohol ကဲ့သို့ Fatty alcohol များလွန်းခြင်း။</div>
+          <div class="ts-fix"><strong>ဖြေရှင်းနည်း:</strong> Oil Phase ထဲတွင် <strong>Dimethicone (0.5% – 2.0%)</strong> ထည့်သွင်းပေးခြင်းဖြင့် soaping effect ကို သိသိသာသာ လျှော့ချနိုင်ပါသည်။</div>
+        </div>
+        <div class="ts-item">
+          <div class="ts-title">2. Shampoo / Body Wash တွင် ဆား (NaCl) ထည့်သော်လည်း မပျစ်ဘဲ ပြန်ကျဲသွားခြင်း (Salt Curve Drop)</div>
+          <div class="ts-cause"><strong>အကြောင်းရင်း:</strong> Salt curve ရဲ့ အမြင့်ဆုံးအမှတ်ကို ကျော်လွန်ပြီး ဆားထည့်မိခြင်း သို့မဟုတ် SCI / APG ကဲ့သို့ ဆားနှင့် မပျစ်သော surfactant များ ပါဝင်နေခြင်း။</div>
+          <div class="ts-fix"><strong>ဖြေရှင်းနည်း:</strong> ဆားကို တစ်ခါတည်း အများကြီး မထည့်ဘဲ 0.2% စီ ခွဲထည့်စမ်းသပ်ပါ (သို့မဟုတ် ဆားမလိုဘဲ ပျစ်စေသော <strong>PEG-150 Distearate, HPMC, Xanthan Gum</strong> တို့ကို အသုံးပြုပါ)။</div>
+        </div>
+        <div class="ts-item">
+          <div class="ts-title">3. Fabric Softener (အဝတ်အမွှေးဆီ) ပျစ်ခဲလွန်းခြင်း သို့မဟုတ် အရည်ကွဲထွက်ခြင်း</div>
+          <div class="ts-cause"><strong>အကြောင်းရင်း:</strong> Esterquat ကို ရေအေးထဲ တိုက်ရိုက်ထည့်ခြင်း သို့မဟုတ် pH 4.5 အထက် မြင့်သွား၍ Hydrolysis ဖြစ်ခြင်း။</div>
+          <div class="ts-fix"><strong>ဖြေရှင်းနည်း:</strong> ရေကို <strong>45°C–50°C</strong> နွေးပြီးမှ အရည်ပျော်ထားသော Esterquat ကို ဖြည်းဖြည်းချင်း မွှေထည့်ပါ။ နောက်ဆုံး <strong>pH 2.5 – 4.0</strong> (Citric Acid) နှင့် Calcium Chloride (0.05%–0.1%) ဖြင့် ပျစ်အားထိန်းပါ။</div>
+        </div>
+        <div class="ts-item">
+          <div class="ts-title">4. Goat Milk / Pomegranate Shower Gel အရောင်ပြောင်းခြင်း သို့မဟုတ် အနံ့ပြောင်းခြင်း</div>
+          <div class="ts-cause"><strong>အကြောင်းရင်း:</strong> သဘာဝ Extract များကို အပူပြင်းချိန် ထည့်မိခြင်း သို့မဟုတ် Chelator/Preservative မလုံလောက်ခြင်း။</div>
+          <div class="ts-fix"><strong>ဖြေရှင်းနည်း:</strong> Disodium EDTA (0.1%) ထည့်ပြီး 40°C အောက်ရောက်မှ Goat Milk / Pomegranate Extract နှင့် Broad-Spectrum Preservative ကို ထည့်သွင်းပါ။</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SIMPLE FORMULATION (6 CATEGORIES x 10 FORMULAS = 60 CHEMIST FORMULAS) -->
+  <section id="tab-formulator" class="tab-section">
+    <div class="info-card">
+      <h2>⚖️ Simple Formulator — Weight (g/kg) → Auto % • Auto Water • Cost & Backup</h2>
+      <p style="font-size:0.81rem; color:var(--muted); margin-bottom:10px;">စက်ရုံသုံး Chemist ဖော်မြူလာ (၆) မျိုး (တစ်မျိုးလျှင် ၁၀ ခုစီ = ၆၀ ဖော်မြူလာ)။ <strong>↺ Reset All 60 Formulas</strong> နှိပ်ပါက ဖော်မြူလာ ၆၀ လုံး မူလ Default အချိုးအစားအတိုင်း တစ်ပြိုင်နက် ပြန်ဖြစ်သွားပါမည်။</p>
+
+      <div class="formula-preset-btns">
+        <button type="button" class="preset-btn active" onclick="selectProductGroup('simple-dishwash', this)">1. Simple Dishwash (10)</button>
+        <button type="button" class="preset-btn" onclick="selectProductGroup('simple-laundry', this)">2. Simple လျှော်မွှေး (10)</button>
+        <button type="button" class="preset-btn" onclick="selectProductGroup('simple-softener', this)">3. Simple အဝတ်အမွှေးဆီ (10)</button>
+        <button type="button" class="preset-btn" onclick="selectProductGroup('simple-shampoo', this)">4. Simple Shampoo (10)</button>
+        <button type="button" class="preset-btn" onclick="selectProductGroup('simple-showergel', this)">5. Simple Shower Gel (10)</button>
+        <button type="button" class="preset-btn" onclick="selectProductGroup('simple-lotion', this)">6. Simple Lotion/Cream (10)</button>
+      </div>
+
+      <div class="form-group">
+        <label>ရွေးချယ်ထားသော Chemist Formula (F1 – F10):</label>
+        <div id="variantButtons" class="variant-pill-row"></div>
+      </div>
+
+      <div class="unit-toggle-bar">
+        <span style="font-size:0.78rem; font-weight:700; color:var(--muted);">Weight Unit:</span>
+        <button type="button" id="weightUnitG" class="unit-pill active" onclick="setWeightUnit('g')">Gram (g)</button>
+        <button type="button" id="weightUnitKg" class="unit-pill" onclick="setWeightUnit('kg')">Kilogram (kg)</button>
+        <button type="button" class="btn-purple" onclick="autoFillWaterToTarget()">💧 Auto-Fill Water to Target</button>
+        <span style="font-size:0.74rem; color:var(--purple); font-weight:600; margin-left:auto;">🔒 Lock ချထားသော row များ မပြောင်းပါ</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="form-group">
+          <label for="baseBatchInput">Target Batch Weight:</label>
+          <div style="display:flex; gap:5px;">
+            <input type="number" id="baseBatchInput" class="form-control" value="1000" min="0.01" step="10" oninput="renderFormulaTable()" />
+            <select id="baseBatchUnit" class="form-control" style="max-width:74px;" onchange="renderFormulaTable()">
+              <option value="g" selected>g</option>
+              <option value="kg">kg</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="currencySymbol">Currency (ငွေကြေး):</label>
+          <select id="currencySymbol" class="form-control" onchange="renderFormulaTable()">
+            <option value="MMK">MMK (ကျပ်)</option>
+            <option value="THB">THB (ဘတ်)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="markupPct">Target Markup (%):</label>
+          <input type="number" id="markupPct" class="form-control" value="30" min="0" max="500" step="5" oninput="renderFormulaTable()" />
+        </div>
+        <div class="form-group">
+          <label for="packUnitsInBatch">Batch Units (ဘူး/ထုပ် အရေအတွက်):</label>
+          <input type="number" id="packUnitsInBatch" class="form-control" value="10" min="1" step="1" oninput="renderFormulaTable()" />
+        </div>
+      </div>
+
+      <div class="cost-extra-box">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--primary-dark); margin-bottom:8px;">📦 Packaging & Overhead Cost (ဘူး/အဖုံး/Label/Overhead ထည့်တွက်ရန်)</div>
+        <div class="grid-3">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="packCostPerUnit">Bottle + Cap + Label / Unit:</label>
+            <input type="number" id="packCostPerUnit" class="form-control" value="350" min="0" step="10" oninput="renderFormulaTable()" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="overheadPerBatch">Labor + Power + Overhead / Batch:</label>
+            <input type="number" id="overheadPerBatch" class="form-control" value="500" min="0" step="50" oninput="renderFormulaTable()" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Quick Scale All Unlocked to Target:</label>
+            <button type="button" class="btn-secondary" style="width:100%;" onclick="scaleUnlockedToTarget()">⚖️ Scale Unlocked to Target</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-toolbar">
+        <button type="button" class="btn-secondary" onclick="resetCurrentFormula()">↺ Reset All 60 Formulas</button>
+        <button type="button" class="btn-primary" onclick="saveCustomFormula()">💾 Save Custom</button>
+        <button type="button" class="btn-accent" onclick="exportFormulaCsv()">⬇️ Export CSV</button>
+        <button type="button" class="btn-secondary" onclick="exportAllJsonBackup()">📦 Backup JSON</button>
+        <button type="button" class="btn-secondary" onclick="document.getElementById('importJsonInput').click()">📥 Restore JSON</button>
+        <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" onchange="importJsonBackup(event)" />
+        <button type="button" class="btn-secondary" onclick="window.print()">🖨️ Print / PDF</button>
+      </div>
+
+      <div id="formulaMeta" style="font-size:0.82rem; background:var(--primary-light); padding:10px 12px; border-radius:8px; color:var(--primary-dark); margin-bottom:10px;"></div>
+      <div id="liveSurfactantStrip" class="live-lab-strip"></div>
+      <div id="weightSummaryAlert"></div>
+      <div class="kpi-grid" id="costKpiGrid"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Lock</th>
+              <th>Phase</th>
+              <th>Ingredient (ကုန်ကြမ်း)</th>
+              <th id="weightColHeader">Weight (g)</th>
+              <th>Auto %</th>
+              <th>Price/1kg</th>
+              <th>RM Cost</th>
+              <th>Del</th>
+            </tr>
+          </thead>
+          <tbody id="formulaTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- ADD FROM 1,500 DB OR CUSTOM -->
+      <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
+        <h3 style="font-size:0.9rem; color:var(--primary-dark); margin-bottom:8px;">➕ ကုန်ကြမ်းအသစ် ထည့်ရန် (1,500 DB Search သို့မဟုတ် Manual)</h3>
+        <div class="form-group">
+          <label for="dbQuickSearchInput">1,500 Raw Materials DB ထဲမှ ရှာပြီး ထည့်ရန်:</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <input type="text" id="dbQuickSearchInput" class="form-control" style="flex:1; min-width:180px;" placeholder="ရှာရန်: SLES, LABSA, APG, Esterquat, Glycerin, Citric..." oninput="populateDbQuickSelect()" />
+            <select id="dbQuickSelect" class="form-control" style="flex:1.4; min-width:210px;"></select>
+            <button type="button" class="btn-accent" onclick="addSelectedDbIngredient()">+ From DB</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          <input type="text" id="newIngPhase" class="form-control" placeholder="Phase (e.g. Phase D)" value="Phase D" />
+          <input type="text" id="newIngName" class="form-control" placeholder="Custom Ingredient Name" />
+          <div style="display:flex; gap:6px;">
+            <input type="number" id="newIngWeight" class="form-control" placeholder="Weight (g/kg)" step="0.01" min="0" />
+            <button type="button" class="btn-primary" onclick="addIngredientToFormula()">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px; padding-top:12px; border-top:1px dashed var(--border);">
+        <h3 style="font-size:0.9rem; color:var(--purple); margin-bottom:8px;">📁 သိမ်းဆည်းထားသော ကိုယ်ပိုင်ဖော်မြူလာများ (Saved Custom Formulas)</h3>
+        <div id="savedFormulasList" style="font-size:0.82rem; color:var(--muted);">သိမ်းဆည်းထားသော ဖော်မြူလာ မရှိသေးပါ။</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ACTIVE MATTER & LABSA NEUTRALIZATION STOICHIOMETRY -->
+  <section id="tab-lab-tools" class="tab-section">
+    <div class="info-card">
+      <h2>🧮 Active Surfactant Matter Calculator (စုစုပေါင်း Active % တွက်ချက်စက်)</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">ဖော်မြူလာထဲရှိ Surfactant များ၏ အသုံးပြု % နှင့် Raw Material Active % တို့ကို ထည့်သွင်းပြီး နောက်ဆုံး ထုတ်ကုန်၏ <strong>Total Active Surfactant %</strong> ကို တွက်ချက်ပါ။</p>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>SLES 70% Usage (%) & Active (%):</label>
+          <div style="display:flex; gap:8px;">
+            <input type="number" id="actSlesUse" class="form-control" value="14" step="0.5" oninput="calcActiveMatter()" />
+            <input type="number" id="actSlesPurity" class="form-control" value="70" step="1" oninput="calcActiveMatter()" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>CAPB 30% Usage (%) & Active (%):</label>
+          <div style="display:flex; gap:8px;">
+            <input type="number" id="actCapbUse" class="form-control" value="8" step="0.5" oninput="calcActiveMatter()" />
+            <input type="number" id="actCapbPurity" class="form-control" value="30" step="1" oninput="calcActiveMatter()" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>AOS 35% Usage (%) & Active (%):</label>
+          <div style="display:flex; gap:8px;">
+            <input type="number" id="actAosUse" class="form-control" value="0" step="0.5" oninput="calcActiveMatter()" />
+            <input type="number" id="actAosPurity" class="form-control" value="35" step="1" oninput="calcActiveMatter()" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>APG 50% Usage (%) & Active (%):</label>
+          <div style="display:flex; gap:8px;">
+            <input type="number" id="actApgUse" class="form-control" value="2.5" step="0.5" oninput="calcActiveMatter()" />
+            <input type="number" id="actApgPurity" class="form-control" value="50" step="1" oninput="calcActiveMatter()" />
+          </div>
+        </div>
+      </div>
+      <div id="activeMatterResult" class="alert-box alert-ok"></div>
+    </div>
+
+    <div class="info-card">
+      <h2>⚗️ LABSA Neutralization Stoichiometry Helper (LABSA ကို NaOH / TEA ဖြင့် ညှိခြင်း)</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">LABSA (MW ~326 g/mol as DDBSA) ကို Caustic Soda (NaOH, MW 40) သို့မဟုတ် Triethanolamine (TEA, MW 149.19) ဖြင့် Neutralize လုပ်ရန် ခန့်မှန်းပမာဏ တွက်ချက်ပေးပါသည်။</p>
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="labsaGrams">LABSA Weight (g):</label>
+          <input type="number" id="labsaGrams" class="form-control" value="80" min="0" step="1" oninput="calcNeutralization()" />
+        </div>
+        <div class="form-group">
+          <label for="labsaActive">LABSA Active (%):</label>
+          <input type="number" id="labsaActive" class="form-control" value="96" min="1" max="100" step="0.5" oninput="calcNeutralization()" />
+        </div>
+        <div class="form-group">
+          <label for="baseType">Neutralizing Base:</label>
+          <select id="baseType" class="form-control" onchange="calcNeutralization()">
+            <option value="naoh99">Caustic Soda Flake/Pearl (NaOH 99%)</option>
+            <option value="naoh50">Caustic Soda Liquid (NaOH 50%)</option>
+            <option value="tea99">Triethanolamine (TEA 99%)</option>
+          </select>
+        </div>
+      </div>
+      <div id="neutralizeResult" class="alert-box alert-warn"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: BATCH PRODUCTION LOG, QC & STABILITY TRACKER -->
+  <section id="tab-batch-qc" class="tab-section">
+    <div class="info-card">
+      <h2>📋 Batch Production Log & QC / Stability Checklist</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">ထုတ်လုပ်ပြီးသော Batch များ၏ pH၊ Viscosity၊ QC စစ်ဆေးချက်နှင့် Stability မှတ်တမ်းများကို သိမ်းဆည်းထားနိုင်ပါသည်။</p>
+
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="batchCode">Batch No. / Product:</label>
+          <input type="text" id="batchCode" class="form-control" placeholder="e.g. B-20261216-01 Dishwash" />
+        </div>
+        <div class="form-group">
+          <label for="batchMeasuredPh">Measured pH:</label>
+          <input type="number" id="batchMeasuredPh" class="form-control" placeholder="e.g. 7.0" step="0.1" min="0" max="14" />
+        </div>
+        <div class="form-group">
+          <label for="batchNotes">Viscosity / Appearance / Notes:</label>
+          <input type="text" id="batchNotes" class="form-control" placeholder="e.g. Clear amber, thick foam, no separation" />
+        </div>
+      </div>
+
+      <div style="background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-bottom:12px;">
+        <div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">QC & Stability Checklist:</div>
+        <label class="check-row"><input type="checkbox" id="qcPhOk" checked /> Target pH range ကိုက်ညီပြီး တည်ငြိမ်သည်</label>
+        <label class="check-row"><input type="checkbox" id="qcClarityOk" checked /> Clarity / Pearl / Color / Odor မှန်ကန်သည်</label>
+        <label class="check-row"><input type="checkbox" id="qcNoSep" checked /> Phase separation / Sedimentation မရှိပါ</label>
+        <label class="check-row"><input type="checkbox" id="qcTempOk" /> Room / Warm (40°C) / Cold stability စစ်ဆေးပြီး</label>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="addBatchLog()">➕ Save Batch Log</button>
+
+      <div class="table-wrap" style="margin-top:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Date & Batch</th>
+              <th>pH</th>
+              <th>QC Status</th>
+              <th>Notes</th>
+              <th>Del</th>
+            </tr>
+          </thead>
+          <tbody id="batchLogBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: 5-CHEMICAL COMPATIBILITY & pH CHECKER -->
+  <section id="tab-compatibility" class="tab-section">
+    <div class="info-card">
+      <h2>⚡ 5-Chemical Compatibility & pH Stability Checker</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">ဖော်မြူလာထဲတွင် တွဲဖက်အသုံးပြုမည့် ဓာတုပစ္စည်း (၅) မျိုးနှင့် Target pH ကို ရွေးချယ်ပြီး Charge conflict နှင့် pH stability တို့ကို စစ်ဆေးပါ။</p>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>ဓာတုပစ္စည်း (၁) [Chemical 1]:</label>
+          <select id="compChem1" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label>ဓာတုပစ္စည်း (၂) [Chemical 2]:</label>
+          <select id="compChem2" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label>ဓာတုပစ္စည်း (၃) [Chemical 3]:</label>
+          <select id="compChem3" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label>ဓာတုပစ္စည်း (၄) [Chemical 4]:</label>
+          <select id="compChem4" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label>ဓာတုပစ္စည်း (၅) [Chemical 5]:</label>
+          <select id="compChem5" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label for="targetPh">Target pH (0 – 14):</label>
+          <input type="number" id="targetPh" class="form-control" value="6.0" min="0" max="14" step="0.1" />
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" style="width:100%;" onclick="checkCompatibility5()">ဓာတုပစ္စည်း (၅) မျိုး Compatibility စစ်ဆေးမည်</button>
+      <div id="compatResult"></div>
+    </div>
+  </section>
+
+  <!-- TAB 7: SIMPLE FORMULAS (90 COMMERCIAL FORMULAS) -->
+  <section id="tab-simple-formulas-90" class="tab-section">
+    <div class="info-card">
+      <h2>🧪 Simple Formulas — စီးပွားဖြစ် Formula အမျိုး (၉၀) ကုန်ကြမ်း Weight (g) အသေးစိတ်</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">စီးပွားဖြစ် ထုတ်လုပ်မှုအတွက် Formula ၉၀ (`C01` – `C90`) ရှိပြီး တစ်ခုချင်းစီ၏ ကုန်ကြမ်း <strong>Weight (g)</strong> နှင့် <strong>%</strong> အသေးစိတ်ကို Card ထဲတွင် တိုက်ရိုက်ကြည့်ရှုနိုင်ပါသည်။ <strong>⚖️ Load to Formulator</strong> နှိပ်ပြီး အချိုးပြင်ခြင်းနှင့် Cost တွက်ခြင်း ပြုလုပ်နိုင်ပါသည်။</p>
+
+      <div class="filter-row">
+        <input type="text" id="comm90Search" class="form-control" style="flex:2; min-width:200px;" placeholder="စီးပွားဖြစ် Formula ၉၀ ထဲမှ ရှာရန် (ဥပမာ- Dishwash, Softener, Shampoo, Goat Milk, Sauce)..." oninput="renderCommercial90()" />
+        <select id="comm90Category" class="filter-select" onchange="renderCommercial90()">
+          <option value="ALL">All 9 Commercial Lines (90 Formulas)</option>
+          <option value="Dishwash">1. Dishwash Liquid Lines (10)</option>
+          <option value="Laundry">2. Laundry / လျှော်မွှေး Lines (10)</option>
+          <option value="Softener">3. Fabric Softener / အဝတ်အမွှေးဆီ (10)</option>
+          <option value="Shampoo">4. Commercial Shampoo Lines (10)</option>
+          <option value="ShowerGel">5. Shower Gel & Body Wash (10)</option>
+          <option value="Lotion">6. Body Lotion & Cream Lines (10)</option>
+          <option value="FaceCare">7. Facial Wash, Gel & Serum (10)</option>
+          <option value="HomeCare">8. Floor, Glass & Toilet Cleaners (10)</option>
+          <option value="Condiments">9. Chili, Soy & Vinegar Sauces (10)</option>
+        </select>
+      </div>
+
+      <div id="comm90CountBar" class="result-bar"></div>
+      <div id="comm90Grid" class="comm-grid"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- MODAL FOR CHEMICAL DETAILS -->
+<div id="detailModal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button type="button" class="modal-close" onclick="document.getElementById('detailModal').classList.remove('open')">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  const coreChemicals = [
+    {
+      name: "SLES 70% (Sodium Laureth Sulfate)",
+      inci: "Sodium Laureth Sulfate",
+      cas: "CAS 68585-34-2 / 9004-82-4",
+      synonyms: "TEXAPON N70, SLS Ether Sulfate, SLES",
+      category: "Anionic Surfactant",
+      charge: "Anionic (-)",
+      phMin: 5.0, phMax: 11.0,
+      solubility: "ရေတွင် ပျော်ဝင်သည်။ မြန်မြန်ပျော်ဝင်စေရန် ရေထဲသို့ ဖြည်းဖြည်းထည့်ပြီး အမြှုပ်မထအောင် ညင်သာစွာ မွှေပါ။",
+      dosage: "5% – 20% (Dishwash, Laundry/လျှော်မွှေး, Shampoo, Shower Gel)",
+      compat: "CAPB, CDEA, AOS, APG, Sodium Chloride, Disodium/Tetrasodium EDTA",
+      incompat: "<strong>Cationic surfactants (Esterquat, Cetrimonium Chloride, BTMS) နှင့် တိုက်ရိုက်ရောပါက အနည်ကျ/နောက်ကျိသွားနိုင်သည်။</strong> pH 4.0 အောက် အက်ဆစ်ပြင်းတွင် ပြိုကွဲနိုင်သည်။",
+      coa: "Active Matter: 68%–72% | Unsulfated Matter: ≤ 2.5% | 1,4-Dioxane: ≤ 10 ppm",
+      safety: "မျက်စိထဲဝင်ပါက ရေဖြင့် ၁၅ မိနစ်ကြာ ဆေးကြောပါ။"
+    },
+    {
+      name: "LABSA 96% (Linear Alkylbenzene Sulfonic Acid)",
+      inci: "Dodecylbenzenesulfonic Acid",
+      cas: "CAS 27176-87-0 / 68584-22-5",
+      synonyms: "DDBSA, Sulfonic Acid, Linear Alkyl Benzene Sulfonic Acid",
+      category: "Anionic Surfactant",
+      charge: "Anionic Acid (-)",
+      phMin: 1.0, phMax: 12.0,
+      solubility: "ရေတွင် ပျော်ဝင်ပြီး အက်ဆစ်ပြင်း (pH ~1–2) ဖြစ်သောကြောင့် Caustic Soda (NaOH) သို့မဟုတ် TEA ဖြင့် pH 7–8 ရောက်အောင် Neutralize လုပ်ပြီးမှ သုံးရသည်။",
+      dosage: "4% – 15% (Dishwash, Laundry/လျှော်မွှေး, Detergent Powder/Paste)",
+      compat: "NaOH, KOH, TEA, SLES, AOS, Soda Ash, Sodium Sulfate",
+      incompat: "<strong>Cationic surfactants (Esterquat) နှင့် Hard water (Ca2+/Mg2+) များနှင့် တွဲဖက်ပါက အနည်ကျ/နောက်ကျိတတ်သည်။</strong>",
+      coa: "Active Matter: ≥ 96.0% | Free Sulfuric Acid: ≤ 1.5% | Color (Klett): ≤ 50",
+      safety: "Corrosive Acid ဖြစ်၍ PPE (Gloves, Goggles) မဖြစ်မနေ ဝတ်ဆင်ပါ။"
+    },
+    {
+      name: "APG 0810 / 1214 (Alkyl Polyglucoside)",
+      inci: "Coco-Glucoside / Decyl Glucoside",
+      cas: "CAS 68515-73-1 / 110615-47-9",
+      synonyms: "Plantacare, APG, Alkyl Polyglycoside, Coco Glucoside",
+      category: "Non-Ionic Surfactant",
+      charge: "Non-Ionic (0)",
+      phMin: 3.0, phMax: 12.0,
+      solubility: "ရေတွင် အပြည့်အဝ ပျော်ဝင်သည်။ မူလ pH မြင့်တတ်သဖြင့် (pH 11–12) Citric Acid ဖြင့် pH 5.5–7.0 ပြန်ချိန်ညှိရမည်။",
+      dosage: "2% – 15% (Mild Shampoo, Shower Gel, Baby Wash, Eco Dishwash)",
+      compat: "Anionic, Cationic နှင့် Amphoteric အားလုံးနှင့် တွဲဖက်အသုံးပြုနိုင်သည်။",
+      incompat: "ဆား (NaCl) တစ်မျိုးတည်းဖြင့် ပျစ်အောင် လုပ်၍မရပါ (Xanthan Gum သို့မဟုတ် HPMC သုံးရမည်)။",
+      coa: "Active Matter: 50%–55% | pH (10% sol): 11.5–12.5 | Ash: ≤ 3.0%",
+      safety: "အသားအရေနှင့် သဘာဝပတ်ဝန်းကျင်အတွက် အလွန်နူးညံ့ဘေးကင်းသည်။"
+    },
+    {
+      name: "CAPB 30% (Cocamidopropyl Betaine)",
+      inci: "Cocamidopropyl Betaine",
+      cas: "CAS 61789-40-0",
+      synonyms: "CAB 35, Coco Betaine, Cocamidopropyl Betaine",
+      category: "Amphoteric Surfactant",
+      charge: "Amphoteric (+/-)",
+      phMin: 4.0, phMax: 10.0,
+      solubility: "ရေတွင် အလွယ်တကူ ပျော်ဝင်ပြီး SLES/AOS နှင့် တွဲဖက်ပါက ပျစ်အားနှင့် အမြှုပ်ထွက်အားကို မြှင့်တင်ပေးသည်။",
+      dosage: "2% – 10% (Shower Gel, Goat Milk Wash, Pomegranate Wash, Shampoo, Dishwash)",
+      compat: "SLES, LABSA, AOS, APG, Polyquaternium-7",
+      incompat: "Cationic စစ်စစ်များနှင့် မြင့်မားသော အချိုးတွင် တွဲဖက်ပါက ဂရုစိုက်စမ်းသပ်ရမည်။",
+      coa: "Active Matter: 29%–31% | NaCl: ≤ 6.0% | pH (10% sol): 4.5–5.5",
+      safety: "အရေပြား ယားယံမှုကို လျှော့ချပေးသော Secondary Surfactant ဖြစ်သည်။"
+    },
+    {
+      name: "Esterquat (TEAQ / DEEDMAC - Fabric Softener Base)",
+      inci: "Dihydrogenated Tallowoylethyl Hydroxyethylmonium Methosulfate",
+      cas: "CAS 91995-81-2 / 67846-16-6",
+      synonyms: "Softener Base, Cationic Softener, Stepantex, Rewoquat",
+      category: "Cationic Surfactant",
+      charge: "Cationic (+)",
+      phMin: 2.5, phMax: 4.5,
+      solubility: "45°C–50°C ရေနွေးထဲသို့ အရည်ပျော်ထားသော Esterquat ကို ဖြည်းဖြည်းချင်း မွှေထည့်ရသည်။",
+      dosage: "3% – 12% (Fabric Softener / အဝတ်အမွှေးဆီ)",
+      compat: "Non-ionic surfactants (AEO-9, Tween-20), Calcium Chloride, Citric Acid, Fragrance",
+      incompat: "<strong>Anionic surfactants (SLES, LABSA, Soap) နှင့် လုံးဝ မရောရပါ (ချက်ချင်း အခဲအနည်ကျပျက်စီးသည်)။ pH > 5.0 တွင် Hydrolysis ဖြစ်တတ်သည်။</strong>",
+      coa: "Active Matter: 85%–90% | pH (5% in IPA/H2O): 2.5–3.5",
+      safety: "မီးလောင်လွယ်သော Solvent (IPA) အနည်းငယ် ပါဝင်တတ်သဖြင့် မီးပွားနှင့် ဝေးရာတွင် သိမ်းပါ။"
+    },
+    {
+      name: "Calcium Chloride (CaCl2 - Anhydrous / Dihydrate)",
+      inci: "Calcium Chloride",
+      cas: "CAS 10043-52-4 / 10035-04-8",
+      synonyms: "CaCl2, Calcium Chloride Flake/Pellet",
+      category: "Base",
+      charge: "Divalent Salt / Viscosity Regulator (Ca2+)",
+      phMin: 4.5, phMax: 10.5,
+      solubility: "ရေထဲတွင် အလွန်ပျော်ဝင်လွယ်ပြီး Exothermic (အပူထွက်သည်)။ ဖြည်းဖြည်းချင်း ဖျော်စပ်ပါ။",
+      dosage: "0.05% – 0.3% (Fabric Softener viscosity control) / 0.5%–2% (Industrial)",
+      compat: "Cationic Esterquat, Non-ionic surfactants (APG, AEO-9)",
+      incompat: "<strong>Anionic surfactants (LABSA, SLES, Soap) နှင့် Carbonates/Sulfates များနှင့် တွဲဖက်ပါက Calcium precipitate (အနည်ကျခြင်း) ဖြစ်နိုင်သည်။</strong>",
+      coa: "Assay (CaCl2): ≥ 94% (Anhydrous) / 74–78% (Dihydrate) | pH: 7.5–10.5",
+      safety: "Hygroscopic ဖြစ်သောကြောင့် လေလုံဘူး/အိတ်ဖြင့် သိမ်းဆည်းပါ။"
+    },
+    {
+      name: "Goat Milk Extract / Hydrolyzed Goat Milk Protein",
+      inci: "Caprae Lac Extract / Hydrolyzed Milk Protein",
+      cas: "CAS 93384-26-0 / 92797-38-1",
+      synonyms: "ဆိတ်နို့, Goat Milk, Caprae Lac",
+      category: "Body Care",
+      charge: "Moisturizing & Skin Conditioning Active",
+      phMin: 4.5, phMax: 7.0,
+      solubility: "ရေတွင် ပျော်ဝင်သည်။ အပူချိန် 40°C အောက် (Cool-down phase) တွင် ထည့်သွင်းပါ။",
+      dosage: "0.5% – 3.0% (Goat Milk Shower Gel/Cream, Body Lotion, Facial Wash)",
+      compat: "Mild surfactants (SLES, CAPB, APG), Glycerin, Disodium EDTA, Broad-spectrum preservatives",
+      incompat: "အပူချိန်မြင့်ခြင်း (>50°C) နှင့် အက်ဆစ်/အယ်ကာလီ အလွန်ပြင်းသော pH တွင် ပရိုတင်းခဲတတ်သည်။",
+      coa: "Appearance: Milky/Creamy liquid or powder | pH: 5.0–6.8 | Microbial: Pass",
+      safety: "Preservative နှင့် Chelator မှန်ကန်စွာ ထည့်သွင်းပြီး အေးမြသောနေရာတွင် သိမ်းဆည်းပါ။"
+    },
+    {
+      name: "Pomegranate Extract (သလဲသီး အဆီအနှစ်)",
+      inci: "Punica Granatum Fruit Extract",
+      cas: "CAS 84961-57-9",
+      synonyms: "သလဲသီး, Pomegranate, Punica Granatum",
+      category: "Body Care",
+      charge: "Antioxidant & Brightening Botanical Active",
+      phMin: 4.0, phMax: 6.8,
+      solubility: "ရေနှင့် Glycol တွင် ပျော်ဝင်သည်။ Cool-down phase (< 40°C) တွင် ထည့်ပါ။",
+      dosage: "0.5% – 3.0% (Pomegranate Shower Gel, Body Wash, Face Serum/Gel)",
+      compat: "SLES, CAPB, APG, Niacinamide, Panthenol, Disodium EDTA, Preservatives",
+      incompat: "Strong oxidizers နှင့် High Alkaline pH (>8.0) တွင် အရောင်ညိုမည်းပြောင်းတတ်သည်။",
+      coa: "Polyphenols / Punicalagins: Standardized | pH: 4.5–6.2 | Heavy Metals: ≤ 10 ppm",
+      safety: "အလင်းရောင်တိုက်ရိုက်မထိသော အေးမြသည့်နေရာတွင် သိမ်းဆည်းပါ။"
+    }
+  ];
+
+  const catalogTemplates = [
+    { prefix: "Anionic Surfactant Base (SLES / LABSA / AOS / SLS / SCI)", inciPrefix: "Sodium Laureth Sulfate / LABSA / AOS / SCI", casBase: "68585-34-2", syn: "Anionic Surfactant, Foamer, Cleanser", cat: "Anionic Surfactant", charge: "Anionic (-)", phMin: 4.5, phMax: 11.5, usage: "Primary Foaming & Grease Removal in Dishwash, Laundry & Shower Gel", sol: "ရေတွင် ပျော်ဝင်ပြီး အမြှုပ်ထွက်အားနှင့် အဆီချေးချွတ်အား အမြင့်ဆုံးဖြစ်သည်။", compat: "Amphoteric (CAPB), Non-ionic (APG, CDEA), Builders & EDTA", incompat: "<strong>Cationic surfactants (Esterquat, BTMS, Cetrimonium) နှင့် ရောပါက အနည်ကျပျက်စီးသည်။</strong>" },
+    { prefix: "Non-Ionic Surfactant Base (APG / AEO-9 / CDEA / Polysorbate)", inciPrefix: "Coco-Glucoside / Laureth-9 / Cocamide DEA / Polysorbate 20", casBase: "68515-73-1", syn: "Non-Ionic, AEO-9, CDEA, Tween, APG", cat: "Non-Ionic Surfactant", charge: "Non-Ionic (0)", phMin: 3.0, phMax: 12.0, usage: "Emulsifying, Solubilizing, Foam Boosting & Mild Cleansing", sol: "ရေ သို့မဟုတ် ဆီတွင် HLB အလိုက် ပျော်ဝင်ပြီး Charge မရှိသဖြင့် တည်ငြိမ်သည်။", compat: "Anionic, Cationic နှင့် Amphoteric စနစ်အားလုံးနှင့် တွဲဖက်နိုင်သည်။", incompat: "Cloud point အထက် အပူချိန်မြင့်ပါက နောက်ကျိနိုင်သည်။" },
+    { prefix: "Amphoteric Surfactant Base (CAPB / Coco-Betaine / Amphoacetate)", inciPrefix: "Cocamidopropyl Betaine / Sodium Cocoamphoacetate", casBase: "61789-40-0", syn: "Amphoteric, CAPB, Betaine, Mild Foam", cat: "Amphoteric Surfactant", charge: "Amphoteric (+/-)", phMin: 4.0, phMax: 10.5, usage: "Foam Stabilization, Viscosity Building & Irritation Reduction", sol: "ရေတွင် အပြည့်အဝ ပျော်ဝင်ပြီး Anionic surfactant များကို နူးညံ့စေသည်။", compat: "SLES, LABSA, AOS, APG, Polyquaternium-7", incompat: "High cationic load တွင် အချိုးအစား ချိန်ညှိရန် လိုအပ်သည်။" },
+    { prefix: "Cationic Surfactant Base (Esterquat / Cetrimonium / BTMS / PQ-7)", inciPrefix: "Esterquat / Cetrimonium Chloride / Behentrimonium Methosulfate", casBase: "91995-81-2", syn: "Cationic, Softener Base, Esterquat, Conditioner", cat: "Cationic Surfactant", charge: "Cationic (+)", phMin: 2.5, phMax: 6.5, usage: "Fabric Softener (အဝတ်အမွှေးဆီ), Hair Conditioner & Anti-Static", sol: "အပူချိန် 45°C–70°C အတွင်း Dispersion ပြုလုပ်ပြီး Acidic pH တွင် တည်ငြိမ်သည်။", compat: "Non-ionic surfactants, Fatty alcohols, Silicones & Organic acids", incompat: "<strong>Anionic surfactants (SLES, LABSA, Soap) နှင့် လုံးဝ မရောရပါ (Precipitate ဖြစ်သည်)။</strong>" },
+    { prefix: "Home Care Surfactant & Cleaner Blend (Dishwash & Laundry/လျှော်မွှေး)", inciPrefix: "SLES / LABSA / AOS / AEO-9 / Optical Brightener", casBase: "68439-50-9", syn: "လျှော်မွှေး, Laundry, Dishwash, Home Care", cat: "Home Care", charge: "Home Care Cleanser & Booster", phMin: 5.5, phMax: 11.5, usage: "Home Care Dishwash, Laundry Liquid (လျှော်မွှေး) & Floor Cleaner", sol: "ရေတွင် ပျော်ဝင်ပြီး အညစ်အကြေး/အဆီချေး ချွတ်အား ကောင်းသည်။", compat: "Home care builders, chelating agents & fragrances", incompat: "Unneutralized acid + bleach or cationic softeners" },
+    { prefix: "Personal Care Mild Cleanser & Conditioning Blend", inciPrefix: "Cocamidopropyl Betaine / Coco-Glucoside / PQ-7", casBase: "26590-05-6", syn: "Shower Gel, ရေချိုးဂျယ်, Personal Care", cat: "Personal Care", charge: "Personal Care Mild Surfactant / Conditioner", phMin: 4.5, phMax: 8.5, usage: "Personal Care Shower Gel, Liquid Soap & Wash Base", sol: "ရေတွင် ပျော်ဝင်ပြီး အသားအရေ နူးညံ့စေသည်။", compat: "Humectants, preservatives & mild pH adjusters", incompat: "Extreme pH (<3.5 or >10) or incompatible charges" },
+    { prefix: "Body Care Emollient, Goat Milk & Pomegranate Active", inciPrefix: "Caprae Lac (Goat Milk) / Punica Granatum (Pomegranate) / CCT", casBase: "93384-26-0", syn: "ဆိတ်နို့, သလဲသီး, Goat Milk, Pomegranate", cat: "Body Care", charge: "Body Care Emollient & Botanical Active", phMin: 4.5, phMax: 7.5, usage: "Goat Milk & Pomegranate Shower Gel, Body Lotion & Cream", sol: "Oil/Water grade အလိုက် Emulsify သို့မဟုတ် Cool-down (<40°C) တွင် ထည့်ပါ။", compat: "Mild surfactants, glycerin, panthenol & preservatives", incompat: "High heat (>50°C) or unstable pH outside 4.5–7.5" },
+    { prefix: "Hair Care Conditioning, Shine & Scalp Active", inciPrefix: "Polyquaternium / D-Panthenol / Dimethicone / BTMS", casBase: "81-13-0", syn: "Panthenol, B5, Shampoo, Hair Care", cat: "Hair Care", charge: "Hair Care Conditioning & Smoothing", phMin: 4.0, phMax: 7.5, usage: "Hair Care Shampoo, Conditioner, Hair Cream & Serum", sol: "Grade အလိုက် ရေ သို့မဟုတ် Oil phase တွင် ဖျော်စပ်ပါ။", compat: "Hair care actives, mild surfactants & emollients", incompat: "Anionic/Cationic over-precipitation or high pH" },
+    { prefix: "Face Care Soothing, Barrier & Brightening Complex", inciPrefix: "Niacinamide / Hyaluronic Acid / Allantoin / Panthenol", casBase: "98-92-0", syn: "Vitamin B3, Niacinamide, Allantoin, Face Care", cat: "Face Care", charge: "Face Care Hydrating & Brightening Active", phMin: 4.8, phMax: 7.2, usage: "Face Care Cream, Gel, Serum, Toner & Cleanser", sol: "ရေ သို့မဟုတ် Glycol phase တွင် ညီညာစွာ ပျော်ဝင်စေသည်။", compat: "Skin-friendly humectants, chelators & preservatives", incompat: "Extreme acidic/alkaline pH or heavy oxidation" },
+    { prefix: "Sauce & Food Gum, Acidulant & Clarity Additive", inciPrefix: "Xanthan Gum / CMC / Citric Acid / Food Gum", casBase: "11138-66-2", syn: "Xanthan, CMC, Sauce, Condiment", cat: "Sauce & Food", charge: "Sauce & Food Thickener / Acid / Clarity Agent", phMin: 3.0, phMax: 8.0, usage: "Sauce, Chili Sauce, Sweet Chili, Condiment & Food", sol: "Sauce/Food grade အလိုက် အပူချိန်/Shear ညှိပြီး ဖျော်စပ်ပါ။", compat: "Food/sauce ingredients, sugars, salts & organic acids", incompat: "Non-food industrial grades or over-thickening" },
+    { prefix: "Preservative System (Broad-Spectrum & Organic Acid)", inciPrefix: "Phenoxyethanol / Sodium Benzoate / Potassium Sorbate / CMIT-MIT", casBase: "122-99-6", syn: "Preservative, Phenoxyethanol, Benzoate, Sorbate", cat: "Preservative", charge: "Preservative (Microbial Control)", phMin: 3.0, phMax: 9.5, usage: "Preservative for Home, Personal, Body, Hair, Face & Sauce", sol: "သတ်မှတ် pH နှင့် အပူချိန် (40–50°C အောက်) တွင် ထည့်ပါ။", compat: "Formulation bases within effective pH range", incompat: "Using Benzoate/Sorbate at pH > 5.5 or high heat" },
+    { prefix: "Thickening Agent (Gum, Cellulose, Polymer & PEG)", inciPrefix: "Xanthan Gum / HPMC / HEC / Carbomer / PEG-150 Distearate", casBase: "9004-65-3", syn: "HPMC, HEC, Carbomer, Xanthan, Thickener", cat: "Thickening", charge: "Thickening Agent (Viscosity Builder)", phMin: 3.0, phMax: 11.5, usage: "Thickening for Gel, Cream, Shampoo, Shower Gel & Dishwash", sol: "အလုံးမခဲစေရန် Glycerin/Liquid ဖြင့် အရင်ဖျော်၍ Hydrate လုပ်ပါ။", compat: "Compatible surfactants, glycols & pH buffers", incompat: "Carbomer + high salt/electrolyte or low pH (<4.5)" },
+    { prefix: "Binding Agent (Wax, Gum & Polymer Binder)", inciPrefix: "Emulsifying Wax / Cetearyl Alcohol / Gum / PVP", casBase: "67762-27-0", syn: "Cetearyl Alcohol, Wax, Binder", cat: "Binding", charge: "Binding & Structure Agent", phMin: 4.0, phMax: 10.0, usage: "Binding phase structure, emulsions, bars & dispersions", sol: "သတ်မှတ် Melting point သို့မဟုတ် Hydration အတိုင်း ဖျော်ပါ။", compat: "Co-emulsifiers, oils, powders & polymers", incompat: "Improper temperature or incompatible phase polarity" },
+    { prefix: "Emulsifier & Solubilizer (O/W, W/O & Solubilizer)", inciPrefix: "Glyceryl Stearate / Polysorbate / PEG-40 Castor Oil", casBase: "9005-64-5", syn: "Tween 20, Polysorbate, Emulsifier, Solubilizer", cat: "Emulsifier", charge: "Emulsifier (Oil-Water Blending)", phMin: 4.0, phMax: 9.5, usage: "Emulsifier for Cream, Lotion, Hair Cream & Solubilizer", sol: "HLB အလိုက် Oil phase သို့မဟုတ် Water/Solubilizer phase တွင် ထည့်ပါ။", compat: "Emollient oils, silicones, fragrances & actives", incompat: "Mismatched HLB or excessive electrolyte destabilization" },
+    { prefix: "Chelating Agent (EDTA, Citrate & Phosphonate)", inciPrefix: "Disodium EDTA / Tetrasodium EDTA / Sodium Citrate", casBase: "6381-92-6", syn: "EDTA, Disodium EDTA, Tetrasodium EDTA, Chelator", cat: "Chelating Agent", charge: "Chelating Agent (Metal Ion Binder)", phMin: 4.0, phMax: 12.0, usage: "Chelating agent for water hardness, clarity & stability", sol: "ရေတွင် ပျော်ဝင်ပြီး Ca2+, Mg2+, Fe3+ ကို ထိန်းညှိပေးသည်။", compat: "Detergents, personal care bases & antioxidant systems", incompat: "Uncoated Zinc/Titanium or strong oxidizing conflicts" },
+    { prefix: "Acid (Organic, Mineral & pH Adjusting Acid)", inciPrefix: "Sulphuric Acid / Citric Acid / Lactic Acid / Phosphoric Acid", casBase: "77-92-9", syn: "Citric Acid, Lactic Acid, Sulfuric Acid, Acid", cat: "Acid", charge: "Acid (pH Lowering & Descaling)", phMin: 0.5, phMax: 6.5, usage: "Acid for pH control, softener pH adjustment & food/sauce", sol: "<strong>Acid ကို ရေထဲသို့ ဖြည်းဖြည်းချင်း လောင်းထည့်ဖျော်ပါ (PPE သုံးပါ)။</strong>", compat: "Acid-stable surfactants, chelators & food/cleaning bases", incompat: "<strong>Sodium Hypochlorite (Bleach — toxic gas!) & Strong Bases</strong>" },
+    { prefix: "Base (Sodium Hydroxide, Potassium Hydroxide, Carbonate & Calcium Chloride)", inciPrefix: "Sodium Hydroxide / Potassium Hydroxide / Sodium Carbonate / Calcium Chloride", casBase: "1310-73-2", syn: "Caustic Soda, NaOH, Soda Ash, Calcium Chloride", cat: "Base", charge: "Base / Alkali / Alkaline Salt", phMin: 4.5, phMax: 14.0, usage: "Base / Alkali for neutralization, cleaning, brine & pH control", sol: "<strong>ရေထဲသို့ Base/Salt ကို ဖြည်းဖြည်းချင်း ထည့်ဖျော်ပါ (Exothermic)။</strong>", compat: "Neutralized surfactants, silicates, builders & alkaline cleaners", incompat: "<strong>Strong Acids & Calcium + Anionic/Carbonate precipitation</strong>" },
+    { prefix: "Humectant (Moisture-Binding Polyol & Hyaluronate)", inciPrefix: "Glycerin / Propylene Glycol / Butylene Glycol / Sodium Hyaluronate", casBase: "56-81-5", syn: "Glycerin, Glycerol, PG, Humectant", cat: "Humectant", charge: "Humectant (Water Retention)", phMin: 3.5, phMax: 10.5, usage: "Hydration & moisture retention in skin, hair & shower gel bases", sol: "ရေနှင့် ရောစပ်ပျော်ဝင်ပြီး Gum dispersion အတွက် အသုံးပြုနိုင်သည်။", compat: "Emulsions, gels, serums & mild cleansers", incompat: "High concentration dehydration in low-humidity climates" },
+    { prefix: "Emollient (Lightweight Ester, Triglyceride & Silicone)", inciPrefix: "Caprylic/Capric Triglyceride / IPM / Dimethicone / Mineral Oil", casBase: "73398-61-5", syn: "CCT, IPM, Dimethicone, Silicone, Emollient", cat: "Emollient", charge: "Emollient (Slip, Softness & Barrier)", phMin: 3.5, phMax: 10.0, usage: "Softening, smooth glide & moisture barrier in creams/lotions", sol: "Oil phase တွင် ပျော်ဝင်ပြီး Emulsifier ဖြင့် ညီညာစွာ ရောစပ်ပါ။", compat: "Emulsifiers, waxes, fat-soluble actives & fragrances", incompat: "Excessive oily load without sufficient emulsifier" },
+    { prefix: "Solvent (Carrier, Diluent & Extraction Solvent)", inciPrefix: "Aqua / Ethanol / Propylene Glycol / Dipropylene Glycol", casBase: "64-17-5", syn: "Ethanol, Alcohol, Water, Glycol, Solvent", cat: "Solvent", charge: "Solvent & Carrier Medium", phMin: 2.0, phMax: 12.0, usage: "Dissolving actives, fragrances, extracts & diluting concentrates", sol: "Grade အလိုက် ရေ၊ Alcohol သို့မဟုတ် Glycol နှင့် ရောစပ်ပါ။", compat: "Soluble actives, extracts, preservatives & solubilizers", incompat: "Polymer precipitation if solvent polarity mismatches" },
+    { prefix: "Antioxidant (Tocopherol, BHT & Chelating Stabilizer)", inciPrefix: "Tocopherol (Vitamin E) / BHT / Ascorbyl Palmitate", casBase: "59-02-9", syn: "Vitamin E, Tocopherol, Antioxidant", cat: "Antioxidant", charge: "Antioxidant (Oxidation & Rancidity Control)", phMin: 4.0, phMax: 9.0, usage: "Preventing oil rancidity & color shift in creams, oils & balms", sol: "Oil phase သို့မဟုတ် Cool-down oil carrier တွင် ဖျော်ထည့်ပါ။", compat: "Vegetable oils, esters, brighteners & fragrances", incompat: "Strong oxidizing agents or high temperatures" },
+    { prefix: "UV Filter (Organic & Mineral Sun Protection)", inciPrefix: "Titanium Dioxide / Zinc Oxide / Ethylhexyl Methoxycinnamate", casBase: "13463-67-7", syn: "TiO2, Titanium Dioxide, UV Filter, Sunscreen", cat: "UV Filter", charge: "UV Filter (UVA/UVB Protection)", phMin: 5.0, phMax: 8.5, usage: "Sunscreen, day cream & UV-protected personal care", sol: "Oil/Water dispersible grade အတိုင်း သေချာ Disperse လုပ်ပါ။", compat: "Stabilizers, emollients & compatible film formers", incompat: "Unstabilized UV pairs or poorly dispersed pigment clumps" },
+    { prefix: "pH Adjuster (Acidic & Alkaline Buffer Agents)", inciPrefix: "Citric Acid / Lactic Acid / Sodium Hydroxide / Triethanolamine", casBase: "102-71-6", syn: "TEA, Triethanolamine, Citric Acid, pH", cat: "pH Adjuster", charge: "pH Adjuster (Acid/Base Titration)", phMin: 1.0, phMax: 13.5, usage: "Fine-tuning final product pH for skin safety & stability", sol: "Dilute solution (10%–20%) ဖြင့် တဖြည်းဖြည်း ချိန်ညှိထည့်ပါ။", compat: "Buffered formulations & pH-sensitive actives/preservatives", incompat: "Rapid over-dosing causing pH shock or phase break" },
+    { prefix: "Filler & Builder (Ionic Builder, Salt & Structure Filler)", inciPrefix: "Sodium Sulfate / Sodium Chloride / Sodium Silicate / Kaolin", casBase: "7757-82-6", syn: "Sodium Sulfate, Salt, NaCl, Sodium Silicate", cat: "Filler & Builder", charge: "Builder / Filler / Ionic Modulator", phMin: 5.0, phMax: 12.5, usage: "Viscosity curve tuning, detergency building & paste structure", sol: "Ionic salt များကို ပမာဏထိန်း၍ ဖျော်ပြီး Insoluble များကို Disperse လုပ်ပါ။", compat: "Neutralized anionic detergents & alkaline builders", incompat: "Exceeding salt curve peak or acidifying silicate/carbonate" },
+    { prefix: "Fragrance & Essential Oil (Aroma, Microcapsule & Botanical Oils)", inciPrefix: "Parfum / Encapsulated Fragrance / Essential Oil Blend", casBase: "8000-00-0", syn: "Perfume, Fragrance, Essential Oil, Scent, အမွှေးဆီ", cat: "Fragrance & Essential Oil", charge: "Fragrance & Long-Lasting Aroma Component", phMin: 3.5, phMax: 10.0, usage: "Scenting Softener (အမွှေးဆီ), Laundry (လျှော်မွှေး), Shower Gel & Care", sol: "Clear system များတွင် Solubilizer/Polysorbate ဖြင့် အရင်ရောစပ်ပါ။", compat: "Solubilizers, emulsions & cool-down (<40°C) addition", incompat: "Adding to hot (>60°C) or unsolubilized clear bases" },
+    { prefix: "Pigment & Dye (Pearlizer, Cosmetic & Detergent Colorants)", inciPrefix: "Glycol Distearate (Pearlizer) / CI Colorant / Water-Soluble Dye", casBase: "627-83-8", syn: "Pearlizer, EGDS, Dye, Colorant, Pigment", cat: "Pigment & Dye", charge: "Colorant & Pearlizing Agent", phMin: 3.0, phMax: 11.0, usage: "Pearl shine (Goat milk) & vibrant hues (Pomegranate/Softener)", sol: "Pre-diluted stock solution (0.1%–1%) ဖြင့် အနည်းငယ်စီ ထည့်ပါ။", compat: "Stable pH matrices & light-protected packaging", incompat: "Extreme pH shifts or oxidizing/bleaching environments" }
+  ];
+
+  const gradesAndVariants = [
+    "Grade A (Standard)", "Grade B (High Purity)", "Grade C (Concentrated)", "Grade D (Clear / Transparent)",
+    "Grade E (Mild / Sensitive)", "Grade F (Cosmetic / PC)", "Grade G (Industrial / Tech)", "Grade H (Food / Sauce)",
+    "Grade I (Liquid Solution)", "Grade J (Powder / Flake)", "Grade K (Cold Process)", "Grade L (Hot Process)",
+    "Grade M (Hard-Water Stable)", "Grade N (Salt-Tolerant)", "Grade O (Eco / Biodegradable)", "Grade P (Heavy-Duty)",
+    "Grade Q (Low-Odor)", "Grade R (High-Stability)", "Grade S (Buffered)", "Grade T (Refined)"
+  ];
+
+  function build1500Chemicals() {
+    const list = coreChemicals.map((c, i) => ({
+      ...c,
+      cas: c.cas || `CAS 00000-${String(i + 1).padStart(2, "0")}-0`,
+      synonyms: c.synonyms || ""
+    }));
+    let idx = 1;
+
+    while (list.length < 1500) {
+      const tpl = catalogTemplates[(idx - 1) % catalogTemplates.length];
+      const grade = gradesAndVariants[(idx - 1) % gradesAndVariants.length];
+      const codeNum = String(idx).padStart(4, "0");
+      const name = `${tpl.prefix} — ${grade} #${codeNum}`;
+      const casNo = `${tpl.casBase} (Ref-${codeNum})`;
+
+      list.push({
+        name,
+        inci: `${tpl.inciPrefix} (${grade})`,
+        cas: casNo,
+        synonyms: `${tpl.syn}, ${grade}`,
+        category: tpl.cat,
+        charge: tpl.charge,
+        phMin: tpl.phMin,
+        phMax: tpl.phMax,
+        solubility: `${tpl.sol} (${grade} အတွက် ညီညာစွာ မွှေဖျော်ပြီး Clarity/Stability စစ်ဆေးပါ။)`,
+        dosage: `0.1% – 15.0% (${tpl.usage})`,
+        compat: `${tpl.compat} (${grade} နှင့် ကိုက်ညီသော raw material များဖြင့် တွဲသုံးပါ။)`,
+        incompat: `${tpl.incompat}။`,
+        coa: `CAS: ${casNo} | Category: ${tpl.cat} | Grade: ${grade} | Ref Code: RM-${codeNum} | pH Window: ${tpl.phMin}–${tpl.phMax}`,
+        safety: `သက်ဆိုင်ရာ PPE (Gloves, Mask, Goggles) ဝတ်ဆင်ပြီး အေးမြခြောက်သွေ့သော နေရာတွင် သိမ်းဆည်းပါ။`
+      });
+      idx++;
+    }
+
+    const finalList = list.slice(0, 1500);
+    const surfCats = new Set(["Anionic Surfactant", "Non-Ionic Surfactant", "Amphoteric Surfactant", "Cationic Surfactant"]);
+    const pcCats = new Set(["Personal Care", "Body Care", "Hair Care", "Face Care", "Emulsifier", "Humectant", "Emollient", "UV Filter"]);
+
+    for (let i = 0; i < finalList.length; i++) {
+      const c = finalList[i];
+      c._cleanSol = c.solubility.replace(/<[^>]+>/g, "");
+      c._shortSol = c._cleanSol.length > 75 ? `${c._cleanSol.substring(0, 75)}...` : c._cleanSol;
+      c._leftPct = (c.phMin / 14) * 100;
+      c._widthPct = Math.max(((c.phMax - c.phMin) / 14) * 100, 6);
+      c._tagType = surfCats.has(c.category) ? "surf" : (pcCats.has(c.category) ? "pc" : "");
+      c._nameL = c.name.toLowerCase();
+      c._inciL = c.inci.toLowerCase();
+      c._catL = c.category.toLowerCase();
+      c._firstLetter = (c.name.trim()[0] || "#").toUpperCase();
+      c._searchText = `${c._nameL} ${c._inciL} ${c.cas.toLowerCase()} ${c.synonyms.toLowerCase()} ${c._catL} ${c.charge.toLowerCase()} ${c.dosage.toLowerCase()} ${c._cleanSol.toLowerCase()} ${c.compat.toLowerCase()}`;
+    }
+
+    return finalList;
+  }
+
+  const chemicals = build1500Chemicals();
+  let selectedLetter = "ALL";
+  let searchRafId = null;
+
+  function renderAzBar() {
+    const bar = document.getElementById("azBar");
+    const letters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
+    bar.innerHTML = letters.map(ch => `
+      <button type="button" class="az-btn ${selectedLetter === ch ? "active" : ""}" onclick="selectLetter('${ch}')">
+        ${ch === "ALL" ? "A–Z All" : ch}
+      </button>
+    `).join("");
+  }
+
+  function selectLetter(ch) {
+    selectedLetter = ch;
+    renderAzBar();
+    scheduleFilterChemicals();
+  }
+
+  // 6 CATEGORIES x 10 SIMPLE FACTORY CHEMIST FORMULAS = 60 FORMULAS
+  function buildSimpleChemistFormulas() {
+    const mk = (arr) => arr.map(it => ({
+      phase: it.phase,
+      name: it.name,
+      grams: +(it.pct * 10).toFixed(2),
+      locked: false
+    }));
+
+    const simpleDishwash = [
+      { title: "F1: Factory Standard Clear LABSA + SLES Dishwash (pH 7.0)", pH: "7.0", note: "NaOH ကို ရေထဲဖျော်ပြီး LABSA ဖြည်းဖြည်းထည့်၍ Neutralize လုပ်ပြီးမှ SLES + CDEA ထည့်ပါ။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 74.3 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.15 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 8.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 9.0 },
+        { phase: "Phase B", name: "CDEA", pct: 4.0 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 2.65 },
+        { phase: "Phase D", name: "Preservative, Lemon Scent & Dye", pct: 0.9 }
+      ])},
+      { title: "F2: Heavy-Duty Grease Cutter Dishwash (10% LABSA + 10% SLES)", pH: "7.5", note: "အဆီချေးပြင်းထန်သော အိုးခွက်များအတွက် Chemist High-Active ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 69.95 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.45 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 10.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 10.0 },
+        { phase: "Phase B", name: "CDEA", pct: 4.5 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 3.1 },
+        { phase: "Phase D", name: "Preservative, Lime Scent & Dye", pct: 1.0 }
+      ])},
+      { title: "F3: Hand-Mild CAPB + SLES + LABSA Dishwash (pH 6.8)", pH: "6.8", note: "လက်အသားအရေ နူးညံ့စေရန် CAPB 4% နှင့် Neutral pH 6.8 ချိန်ညှိထားသည်။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 74.3 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.0 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 7.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 10.0 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 4.0 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 2.8 },
+        { phase: "Phase D", name: "Preservative, Aloe Scent & Dye", pct: 0.9 }
+      ])},
+      { title: "F4: Hard-Water AOS 35% + SLES Dishwash (pH 7.2)", pH: "7.2", note: "ရေကြမ်းဒေသများတွင် အမြှုပ်ထွက်ကောင်းစေရန် AOS 10% ပေါင်းစပ်ထားသည်။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 72.6 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 0.88 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 6.0 },
+        { phase: "Phase B", name: "AOS 35%", pct: 10.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 6.0 },
+        { phase: "Phase B", name: "CDEA", pct: 2.5 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 1.12 },
+        { phase: "Phase D", name: "Preservative, Scent & Dye", pct: 0.9 }
+      ])},
+      { title: "F5: Crystal Clear Low-Salt Dishwash (pH 7.0)", pH: "7.0", note: "ကြည်လင်တောက်ပပြီး Cloud point မြင့်စေရန် Salt ကို 1% အောက် ထားရှိသည်။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 75.85 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.15 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 8.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 10.0 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 3.2 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 0.9 },
+        { phase: "Phase D", name: "Preservative, Lemon Scent & Dye", pct: 0.9 }
+      ])},
+      { title: "F6: Economy Market Dishwash Liquid (pH 7.0)", pH: "7.0", note: "ဈေးကွက်အရောင်းသွက်စေရန် ကုန်ကျစရိတ်ချိန်ညှိထားသော Simple ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 77.75 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 0.95 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 6.5 },
+        { phase: "Phase B", name: "SLES 70%", pct: 8.0 },
+        { phase: "Phase B", name: "CDEA", pct: 2.8 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 3.1 },
+        { phase: "Phase D", name: "Preservative, Scent & Dye", pct: 0.9 }
+      ])},
+      { title: "F7: Concentrated Thick Gel Dishwash (pH 7.2)", pH: "7.2", note: "ပျစ်နှစ်ပြီး ဆီချေးချွတ်အားကောင်းသော Concentrated ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 67.3 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.6 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 11.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 11.0 },
+        { phase: "Phase B", name: "CDEA", pct: 4.5 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 3.6 },
+        { phase: "Phase D", name: "Preservative, Scent & Dye", pct: 1.0 }
+      ])},
+      { title: "F8: Eco APG-Boosted Dishwash (pH 7.0)", pH: "7.0", note: "APG 3% ပါဝင်ပြီး နူးညံ့သန့်စင်သော Simple ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 72.85 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.15 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 8.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 8.5 },
+        { phase: "Phase B", name: "APG 0810 / 1214", pct: 3.0 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 2.8 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 2.8 },
+        { phase: "Phase D", name: "Preservative, Scent & Dye", pct: 0.9 }
+      ])},
+      { title: "F9: TEA-Neutralized Mild Dishwash (pH 7.0)", pH: "7.0", note: "NaOH အစား TEA ဖြင့် Neutralize လုပ်ထားသော နူးညံ့သည့် Dishwash။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 72.6 },
+        { phase: "Phase A", name: "Triethanolamine (TEA)", pct: 3.4 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 7.5 },
+        { phase: "Phase B", name: "SLES 70%", pct: 10.0 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 3.5 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 2.1 },
+        { phase: "Phase D", name: "Preservative, Scent & Dye", pct: 0.9 }
+      ])},
+      { title: "F10: Fresh Lemon & Vinegar-Note Dishwash (pH 6.5)", pH: "6.5", note: "Citric Acid အနည်းငယ်ဖြင့် pH 6.5 ချိန်ညှိထားသော Simple Dishwash။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 74.0 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.15 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 8.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 9.5 },
+        { phase: "Phase B", name: "CDEA", pct: 3.5 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Sulfate", pct: 2.95 },
+        { phase: "Phase D", name: "Preservative, Lemon Scent & Dye", pct: 0.9 }
+      ])}
+    ];
+
+    const simpleLaundry = [
+      { title: "F1: Classic Fragrant Laundry Liquid (လျှော်မွှေး - pH 8.0)", pH: "8.0", note: "LABSA + SLES + AEO-9 တွဲဖက်ထားသော စက်ရုံသုံး လျှော်မွှေး အခြေခံဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 68.7 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.3 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 9.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 10.0 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 4.0 },
+        { phase: "Phase B", name: "CDEA", pct: 2.8 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 2.7 },
+        { phase: "Phase D", name: "Laundry Perfume, Preservative & Dye", pct: 1.5 }
+      ])},
+      { title: "F2: Extra-Scent Floral လျှော်မွှေး (pH 7.8)", pH: "7.8", note: "အဝတ်လျှော်ပြီးနောက် မွှေးရနံ့စွဲကျန်စေရန် Perfume 1.8% ပါဝင်သည်။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 67.4 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.3 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 9.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 11.0 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 4.0 },
+        { phase: "Phase B", name: "CDEA", pct: 2.5 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 2.7 },
+        { phase: "Phase D", name: "Floral Perfume, Preservative & Dye", pct: 2.1 }
+      ])},
+      { title: "F3: Low-Foam Machine Wash လျှော်မွှေး (pH 8.2)", pH: "8.2", note: "အဝတ်လျှော်စက်အတွက် AEO-9 7.5% နှင့် Foam-controlled ဖွဲ့စည်းပုံ။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 69.2 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.15 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 8.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 7.0 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 7.5 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 4.65 },
+        { phase: "Phase D", name: "Laundry Perfume, Preservative & Dye", pct: 1.5 }
+      ])},
+      { title: "F4: Heavy-Stain Collar & Grease လျှော်မွှေး (pH 8.5)", pH: "8.5", note: "ချေးညှော်စွန်းထင်းမှု ပြောင်စင်စေရန် LABSA 11% + AEO-9 5% ပါဝင်သည်။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 65.4 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.6 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 11.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 10.0 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 5.0 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 5.4 },
+        { phase: "Phase D", name: "Laundry Perfume, Preservative & Dye", pct: 1.6 }
+      ])},
+      { title: "F5: Color-Safe Neutral လျှော်မွှေး (pH 7.2)", pH: "7.2", note: "အရောင်မကျွတ်စေရန် pH 7.2 ဝန်းကျင် ထားရှိသော Simple လျှော်မွှေး။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 70.8 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.0 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 7.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 11.0 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 4.5 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 2.5 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 1.7 },
+        { phase: "Phase D", name: "Laundry Perfume, Preservative & Dye", pct: 1.5 }
+      ])},
+      { title: "F6: Economy Commercial လျှော်မွှေး (pH 8.0)", pH: "8.0", note: "ဈေးနှုန်းသက်သာပြီး မွှေးရနံ့နှင့် အမြှုပ်ကောင်းသော Simple ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 74.35 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.05 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 7.5 },
+        { phase: "Phase B", name: "SLES 70%", pct: 8.5 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 2.5 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 4.7 },
+        { phase: "Phase D", name: "Laundry Perfume, Preservative & Dye", pct: 1.4 }
+      ])},
+      { title: "F7: Concentrated 2X Thick လျှော်မွှေး (pH 8.2)", pH: "8.2", note: "ပိုမိုပျစ်နှစ်ပြီး သုံးစွဲမှုနည်းသော Concentrated လျှော်မွှေး။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 60.2 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.8 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 12.5 },
+        { phase: "Phase B", name: "SLES 70%", pct: 13.0 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 6.0 },
+        { phase: "Phase B", name: "CDEA", pct: 2.5 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 2.0 },
+        { phase: "Phase D", name: "Concentrated Perfume, Preservative & Dye", pct: 2.0 }
+      ])},
+      { title: "F8: Mild Baby / Sensitive Cloth လျှော်မွှေး (pH 7.0)", pH: "7.0", note: "SLES + APG + CAPB ဖြင့် နူးညံ့စွာ လျှော်ဖွပ်နိုင်သော Simple ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 73.8 },
+        { phase: "Phase B", name: "SLES 70%", pct: 12.0 },
+        { phase: "Phase B", name: "APG 0810 / 1214", pct: 6.0 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 5.0 },
+        { phase: "Phase C", name: "Sodium Sulfate + Citric Acid", pct: 2.0 },
+        { phase: "Phase D", name: "Mild Scent & Preservative", pct: 1.2 }
+      ])},
+      { title: "F9: Hard-Water AOS + LABSA လျှော်မွှေး (pH 8.0)", pH: "8.0", note: "ရေကြမ်းတွင်လည်း အမြှုပ်မကျဘဲ သန့်စင်ပေးနိုင်သော Simple ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 66.45 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.05 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 7.5 },
+        { phase: "Phase B", name: "AOS 35%", pct: 10.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 8.0 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 3.5 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 2.0 },
+        { phase: "Phase D", name: "Laundry Perfume, Preservative & Dye", pct: 1.5 }
+      ])},
+      { title: "F10: Fresh Indoor-Dry Anti-Odor လျှော်မွှေး (pH 7.8)", pH: "7.8", note: "မိုးတွင်း အိမ်ထဲလှန်းသော်လည်း လန်းဆန်းသောရနံ့ ကျန်စေသော Simple ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Soft / Purified Water", pct: 68.2 },
+        { phase: "Phase A", name: "Caustic Soda (NaOH 99%)", pct: 1.3 },
+        { phase: "Phase A", name: "LABSA 96%", pct: 9.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 10.0 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 4.5 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 2.5 },
+        { phase: "Phase C", name: "Sodium Sulfate", pct: 2.8 },
+        { phase: "Phase D", name: "Fresh Perfume, Preservative & Dye", pct: 1.7 }
+      ])}
+    ];
+
+    const simpleSoftener = [
+      { title: "F1: Classic Factory Esterquat Fabric Softener (6% - pH 3.2)", pH: "3.2", note: "45°C–50°C ရေနွေးထဲ Esterquat ဖြည်းဖြည်းထည့်ပြီး Citric Acid ဖြင့် pH 3.0–3.5 ထားရှိပါ။", items: mk([
+        { phase: "Phase A", name: "Soft / Deionized Water", pct: 91.55 },
+        { phase: "Phase A", name: "Citric Acid", pct: 0.15 },
+        { phase: "Phase B", name: "Esterquat (90% Cationic)", pct: 6.0 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 0.5 },
+        { phase: "Phase C", name: "Calcium Chloride (10% Sol)", pct: 0.4 },
+        { phase: "Phase D", name: "Softener Perfume, Preservative & Dye", pct: 1.4 }
+      ])},
+      { title: "F2: Concentrated 9% Esterquat Softener (pH 3.0)", pH: "3.0", note: "အဝတ်အထည် ပိုမိုနူးညံ့ပြီး မွှေးရနံ့ကြာရှည်စေသော Concentrated ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Soft / Deionized Water", pct: 87.7 },
+        { phase: "Phase A", name: "Citric Acid", pct: 0.2 },
+        { phase: "Phase B", name: "Esterquat (90% Cationic)", pct: 9.0 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 0.8 },
+        { phase: "Phase C", name: "Calcium Chloride (10% Sol)", pct: 0.5 },
+        { phase: "Phase D", name: "Long-Lasting Perfume, Preservative & Dye", pct: 1.8 }
+      ])},
+      { title: "F3: Economy Commercial Softener (4.5% - pH 3.3)", pH: "3.3", note: "ဈေးနှုန်းသက်သာပြီး ပျစ်နှစ်မှု ကောင်းမွန်စေရန် ညှိထားသော Simple Softener။", items: mk([
+        { phase: "Phase A", name: "Soft / Deionized Water", pct: 93.25 },
+        { phase: "Phase A", name: "Citric Acid", pct: 0.15 },
+        { phase: "Phase B", name: "Esterquat (90% Cationic)", pct: 4.5 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 0.4 },
+        { phase: "Phase C", name: "Calcium Chloride (10% Sol)", pct: 0.5 },
+        { phase: "Phase D", name: "Perfume, Preservative & Dye", pct: 1.2 }
+      ])},
+      { title: "F4: Extra-Fragrant Floral Softener (7% - pH 3.2)", pH: "3.2", note: "ပန်းရနံ့ 1.6% ပါဝင်ပြီး မွှေးပျံ့စေသော Simple အဝတ်အမွှေးဆီ။", items: mk([
+        { phase: "Phase A", name: "Soft / Deionized Water", pct: 90.25 },
+        { phase: "Phase A", name: "Citric Acid", pct: 0.15 },
+        { phase: "Phase B", name: "Esterquat (90% Cationic)", pct: 7.0 },
+        { phase: "Phase B", name: "Polysorbate 20", pct: 0.6 },
+        { phase: "Phase C", name: "Calcium Chloride (10% Sol)", pct: 0.4 },
+        { phase: "Phase D", name: "Floral Perfume, Preservative & Dye", pct: 1.6 }
+      ])},
+      { title: "F5: Silky Smooth Cetyl-Boosted Softener (pH 3.2)", pH: "3.2", note: "Cetyl Alcohol 0.5% ဖြင့် အထည်သား ချောမွေ့နူးညံ့မှုကို ပိုမိုကောင်းမွန်စေသည်။", items: mk([
+        { phase: "Phase A", name: "Soft / Deionized Water", pct: 91.05 },
+        { phase: "Phase A", name: "Citric Acid", pct: 0.15 },
+        { phase: "Phase B", name: "Esterquat (90% Cationic)", pct: 6.0 },
+        { phase: "Phase B", name: "Cetyl Alcohol", pct: 0.5 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 0.5 },
+        { phase: "Phase C", name: "Calcium Chloride (10% Sol)", pct: 0.4 },
+        { phase: "Phase D", name: "Perfume, Preservative & Dye", pct: 1.4 }
+      ])},
+      { title: "F6: Dye-Free Mild Softener (5.5% - pH 3.4)", pH: "3.4", note: "အရောင်ဆိုးဆေး မပါဘဲ နူးညံ့စွာ ဖော်စပ်ထားသော Simple Softener။", items: mk([
+        { phase: "Phase A", name: "Soft / Deionized Water", pct: 92.25 },
+        { phase: "Phase A", name: "Citric Acid", pct: 0.15 },
+        { phase: "Phase B", name: "Esterquat (90% Cationic)", pct: 5.5 },
+        { phase: "Phase B", name: "Polysorbate 20", pct: 0.5 },
+        { phase: "Phase C", name: "Calcium Chloride (10% Sol)", pct: 0.4 },
+        { phase: "Phase D", name: "Mild Perfume & Preservative", pct: 1.2 }
+      ])},
+      { title: "F7: Luxury Boutique 10% Esterquat Softener (pH 3.0)", pH: "3.0", note: "အထူးပျစ်နှစ်ပြီး ရနံ့စွဲမြဲစေသော Premium Simple ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Soft / Deionized Water", pct: 86.7 },
+        { phase: "Phase A", name: "Citric Acid", pct: 0.2 },
+        { phase: "Phase B", name: "Esterquat (90% Cationic)", pct: 10.0 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 0.6 },
+        { phase: "Phase C", name: "Calcium Chloride (10% Sol)", pct: 0.6 },
+        { phase: "Phase D", name: "Luxury Perfume, Preservative & Dye", pct: 1.9 }
+      ])},
+      { title: "F8: Quick-Rinse Single Wash Softener (pH 3.2)", pH: "3.2", note: "ရေတစ်ကြိမ်တည်း ဆေးချရန် လွယ်ကူစေရန် ညှိထားသော Simple Softener။", items: mk([
+        { phase: "Phase A", name: "Soft / Deionized Water", pct: 91.25 },
+        { phase: "Phase A", name: "Citric Acid", pct: 0.15 },
+        { phase: "Phase B", name: "Esterquat (90% Cationic)", pct: 5.8 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 0.8 },
+        { phase: "Phase C", name: "Calcium Chloride (10% Sol)", pct: 0.4 },
+        { phase: "Phase D", name: "Perfume, Preservative & Dye", pct: 1.6 }
+      ])},
+      { title: "F9: Fresh Morning Breeze Softener (6.5% - pH 3.2)", pH: "3.2", note: "လန်းဆန်းသောရနံ့ဖြင့် နေ့စဉ်သုံးအတွက် သင့်တော်သော Simple ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Soft / Deionized Water", pct: 90.85 },
+        { phase: "Phase A", name: "Citric Acid", pct: 0.15 },
+        { phase: "Phase B", name: "Esterquat (90% Cationic)", pct: 6.5 },
+        { phase: "Phase B", name: "AEO-9 (Non-Ionic)", pct: 0.5 },
+        { phase: "Phase C", name: "Calcium Chloride (10% Sol)", pct: 0.4 },
+        { phase: "Phase D", name: "Fresh Breeze Perfume, Preservative & Dye", pct: 1.6 }
+      ])},
+      { title: "F10: Cold-Process Liquid Esterquat Softener (pH 3.3)", pH: "3.3", note: "အပူနည်းဖြင့် လျင်မြန်စွာ စပ်နိုင်သော Simple Fabric Softener။", items: mk([
+        { phase: "Phase A", name: "Soft / Deionized Water", pct: 90.45 },
+        { phase: "Phase A", name: "Citric Acid", pct: 0.15 },
+        { phase: "Phase B", name: "Cold-Process Liquid Esterquat", pct: 7.0 },
+        { phase: "Phase B", name: "Polysorbate 20", pct: 0.5 },
+        { phase: "Phase C", name: "Calcium Chloride (10% Sol)", pct: 0.4 },
+        { phase: "Phase D", name: "Perfume, Preservative & Dye", pct: 1.5 }
+      ])}
+    ];
+
+    const simpleShampoo = [
+      { title: "F1: Factory Standard SLES + CAPB Shampoo (pH 5.5)", pH: "5.5", note: "SLES + CAPB + CDEA + PQ-7 တွဲဖက်ထားပြီး Citric Acid ဖြင့် pH 5.5 ညှိပါ။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 71.2 },
+        { phase: "Phase A", name: "SLES 70%", pct: 15.0 },
+        { phase: "Phase A", name: "CAPB 30%", pct: 8.0 },
+        { phase: "Phase A", name: "CDEA", pct: 2.0 },
+        { phase: "Phase B", name: "Polyquaternium-7 (PQ-7)", pct: 1.5 },
+        { phase: "Phase B", name: "D-Panthenol", pct: 0.5 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 1.3 },
+        { phase: "Phase D", name: "Preservative, Fragrance & Dye", pct: 0.5 }
+      ])},
+      { title: "F2: Sulfate-Free APG + AOS Mild Shampoo (pH 5.5)", pH: "5.5", note: "SLES မပါဘဲ AOS နှင့် APG ဖြင့် နူးညံ့စွာ သန့်စင်ပေးသော Shampoo။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 68.5 },
+        { phase: "Phase A", name: "AOS 35%", pct: 16.0 },
+        { phase: "Phase A", name: "APG 0810 / 1214", pct: 8.0 },
+        { phase: "Phase A", name: "CAPB 30%", pct: 4.0 },
+        { phase: "Phase A", name: "Xanthan Gum", pct: 0.6 },
+        { phase: "Phase B", name: "D-Panthenol", pct: 0.8 },
+        { phase: "Phase C", name: "Citric Acid", pct: 0.4 },
+        { phase: "Phase D", name: "Preservative & Herbal Fragrance", pct: 1.7 }
+      ])},
+      { title: "F3: High-Foam Rich Salon Shampoo (pH 5.6)", pH: "5.6", note: "အမြှုပ်ထူထပ်စွာ ထွက်စေရန် SLES 18% + CAPB 9% + CDEA 2.5% ပါဝင်သည်။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 66.9 },
+        { phase: "Phase A", name: "SLES 70%", pct: 18.0 },
+        { phase: "Phase A", name: "CAPB 30%", pct: 9.0 },
+        { phase: "Phase A", name: "CDEA", pct: 2.5 },
+        { phase: "Phase B", name: "Polyquaternium-7 (PQ-7)", pct: 1.2 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 1.4 },
+        { phase: "Phase D", name: "Preservative & Fragrance", pct: 1.0 }
+      ])},
+      { title: "F4: Silky Conditioning PQ-7 Shampoo (pH 5.5)", pH: "5.5", note: "ဆံသားပျော့ပြောင်းချောမွေ့စေရန် PQ-7 2% ပါဝင်သော Simple Shampoo။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 70.9 },
+        { phase: "Phase A", name: "SLES 70%", pct: 15.0 },
+        { phase: "Phase A", name: "CAPB 30%", pct: 8.0 },
+        { phase: "Phase A", name: "CDEA", pct: 1.8 },
+        { phase: "Phase B", name: "Polyquaternium-7 (PQ-7)", pct: 2.0 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 1.3 },
+        { phase: "Phase D", name: "Preservative & Fragrance", pct: 1.0 }
+      ])},
+      { title: "F5: Panthenol (B5) Hair Care Shampoo (pH 5.5)", pH: "5.5", note: "D-Panthenol 1.5% ဖြင့် ဆံသားအစိုဓာတ်ထိန်းပေးသော Simple Shampoo။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 70.4 },
+        { phase: "Phase A", name: "SLES 70%", pct: 14.5 },
+        { phase: "Phase A", name: "CAPB 30%", pct: 8.0 },
+        { phase: "Phase A", name: "CDEA", pct: 1.8 },
+        { phase: "Phase B", name: "Polyquaternium-7 (PQ-7)", pct: 1.5 },
+        { phase: "Phase B", name: "D-Panthenol", pct: 1.5 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 1.3 },
+        { phase: "Phase D", name: "Preservative & Fragrance", pct: 1.0 }
+      ])},
+      { title: "F6: Clear Herbal Botanical Shampoo (pH 5.5)", pH: "5.5", note: "ကြည်လင်သောအရောင်ဖြင့် ဆေးဖက်ဝင်ရနံ့ တွဲဖက်ထားသော Simple Shampoo။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 72.4 },
+        { phase: "Phase A", name: "SLES 70%", pct: 15.0 },
+        { phase: "Phase A", name: "CAPB 30%", pct: 7.5 },
+        { phase: "Phase A", name: "CDEA", pct: 1.5 },
+        { phase: "Phase B", name: "Polyquaternium-7 (PQ-7)", pct: 1.2 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 1.4 },
+        { phase: "Phase D", name: "Preservative, Herbal Scent & Dye", pct: 1.0 }
+      ])},
+      { title: "F7: Sensitive Scalp Extra-Mild Shampoo (pH 5.4)", pH: "5.4", note: "CAPB 9% + APG 5% ဖြင့် ယားယံမှုနည်းပါးစေသော Simple Shampoo။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 71.6 },
+        { phase: "Phase A", name: "SLES 70%", pct: 11.0 },
+        { phase: "Phase A", name: "CAPB 30%", pct: 9.0 },
+        { phase: "Phase A", name: "APG 0810 / 1214", pct: 5.0 },
+        { phase: "Phase B", name: "Polyquaternium-7 (PQ-7)", pct: 1.3 },
+        { phase: "Phase C", name: "Citric Acid", pct: 0.3 },
+        { phase: "Phase D", name: "Preservative & Mild Scent", pct: 1.8 }
+      ])},
+      { title: "F8: Salt-Free HPMC Thickened Shampoo (pH 5.5)", pH: "5.5", note: "NaCl မသုံးဘဲ HPMC ဖြင့် ပျစ်အောင် ညှိထားသော Simple Shampoo။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 70.5 },
+        { phase: "Phase A", name: "HPMC", pct: 0.8 },
+        { phase: "Phase A", name: "SLES 70%", pct: 15.0 },
+        { phase: "Phase A", name: "CAPB 30%", pct: 8.0 },
+        { phase: "Phase A", name: "APG 0810 / 1214", pct: 3.0 },
+        { phase: "Phase B", name: "Polyquaternium-7 (PQ-7)", pct: 1.2 },
+        { phase: "Phase C", name: "Citric Acid", pct: 0.3 },
+        { phase: "Phase D", name: "Preservative & Fragrance", pct: 1.2 }
+      ])},
+      { title: "F9: Economy Family Bulk Shampoo (pH 5.8)", pH: "5.8", note: "အမြှုပ်ကောင်းပြီး ဈေးနှုန်းသင့်တင့်သော စီးပွားဖြစ် Simple Shampoo။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 75.4 },
+        { phase: "Phase A", name: "SLES 70%", pct: 13.0 },
+        { phase: "Phase A", name: "CAPB 30%", pct: 6.5 },
+        { phase: "Phase A", name: "CDEA", pct: 2.0 },
+        { phase: "Phase B", name: "Polyquaternium-7 (PQ-7)", pct: 1.0 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 1.1 },
+        { phase: "Phase D", name: "Preservative & Fragrance", pct: 1.0 }
+      ])},
+      { title: "F10: Refreshing Daily Clean Shampoo (pH 5.5)", pH: "5.5", note: "နေ့စဉ်သုံးအတွက် အဆီချေးသန့်စင်ပြီး လန်းဆန်းစေသော Simple Shampoo။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 71.0 },
+        { phase: "Phase A", name: "SLES 70%", pct: 15.0 },
+        { phase: "Phase A", name: "CAPB 30%", pct: 8.5 },
+        { phase: "Phase A", name: "CDEA", pct: 1.8 },
+        { phase: "Phase B", name: "Polyquaternium-7 (PQ-7)", pct: 1.3 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 1.4 },
+        { phase: "Phase D", name: "Preservative & Fresh Scent", pct: 1.0 }
+      ])}
+    ];
+
+    const simpleShowerGel = [
+      { title: "F1: Classic Clear Hydrating Shower Gel (pH 5.5)", pH: "5.5", note: "SLES + CAPB + APG + Glycerin တွဲဖက်ထားသော Simple ရေချိုးဂျယ်။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 68.8 },
+        { phase: "Phase A", name: "Glycerin", pct: 3.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 14.0 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 8.0 },
+        { phase: "Phase B", name: "APG 0810 / 1214", pct: 3.0 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 1.7 },
+        { phase: "Phase D", name: "Preservative, Fragrance & Dye", pct: 1.5 }
+      ])},
+      { title: "F2: Creamy Pearlized Shower Cream (pH 5.5)", pH: "5.5", note: "Pearlizer 2.2% ဖြင့် ပုလဲနှစ်ရောင်တောက်ပသော Simple ရေချိုးဆပ်ပြာရည်။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 66.7 },
+        { phase: "Phase A", name: "Glycerin", pct: 3.5 },
+        { phase: "Phase B", name: "SLES 70%", pct: 14.0 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 8.0 },
+        { phase: "Phase B", name: "Glycol Distearate (Pearlizer)", pct: 2.2 },
+        { phase: "Phase B", name: "CDEA", pct: 1.5 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 1.8 },
+        { phase: "Phase D", name: "Preservative, Fragrance & Dye", pct: 2.3 }
+      ])},
+      { title: "F3: Goat Milk Moisturizing Shower Wash (pH 5.5)", pH: "5.5", note: "40°C အောက်တွင် Goat Milk Extract 2% ထည့်သွင်းထားသော Simple ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 65.6 },
+        { phase: "Phase A", name: "Glycerin", pct: 4.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 13.5 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 8.0 },
+        { phase: "Phase B", name: "Glycol Distearate (Pearlizer)", pct: 2.2 },
+        { phase: "Phase B", name: "CDEA", pct: 1.5 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 1.7 },
+        { phase: "Phase D", name: "Goat Milk Extract (2%) + Preservative/Scent", pct: 3.5 }
+      ])},
+      { title: "F4: Pomegranate Ruby Shower Gel (pH 5.5)", pH: "5.5", note: "သလဲသီးအဆီအနှစ် 1.5% ပါဝင်ပြီး လန်းဆန်းကြည်လင်စေသော Simple ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 67.3 },
+        { phase: "Phase A", name: "Glycerin", pct: 3.5 },
+        { phase: "Phase B", name: "SLES 70%", pct: 14.0 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 8.0 },
+        { phase: "Phase B", name: "APG 0810 / 1214", pct: 2.5 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 1.7 },
+        { phase: "Phase D", name: "Pomegranate Extract (1.5%) + Preservative/Scent/Dye", pct: 3.0 }
+      ])},
+      { title: "F5: Sulfate-Free Mild AOS + APG Wash (pH 5.5)", pH: "5.5", note: "အသားအရေ နူးညံ့စေရန် Sulfate-free ဖြင့် ဖွဲ့စည်းထားသော Simple ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 65.6 },
+        { phase: "Phase A", name: "Glycerin", pct: 4.0 },
+        { phase: "Phase A", name: "Xanthan Gum", pct: 0.7 },
+        { phase: "Phase B", name: "AOS 35%", pct: 15.0 },
+        { phase: "Phase B", name: "APG 0810 / 1214", pct: 8.0 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 4.5 },
+        { phase: "Phase C", name: "Citric Acid", pct: 0.4 },
+        { phase: "Phase D", name: "Preservative & Fragrance", pct: 1.8 }
+      ])},
+      { title: "F6: Brightening Niacinamide Shower Gel (pH 5.7)", pH: "5.7", note: "Niacinamide 2% ပါဝင်ပြီး အသားအရေ ကြည်လင်စေသော Simple ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 67.4 },
+        { phase: "Phase A", name: "Glycerin", pct: 3.5 },
+        { phase: "Phase B", name: "SLES 70%", pct: 14.0 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 8.0 },
+        { phase: "Phase B", name: "APG 0810 / 1214", pct: 2.5 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 1.6 },
+        { phase: "Phase D", name: "Niacinamide (2%) + Preservative/Scent", pct: 3.0 }
+      ])},
+      { title: "F7: Silky Skin PQ-7 Body Wash (pH 5.5)", pH: "5.5", note: "Polyquaternium-7 1.5% ဖြင့် ရေချိုးပြီးနောက် ချောမွေ့စေသော Simple ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 67.7 },
+        { phase: "Phase A", name: "Glycerin", pct: 3.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 14.5 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 8.0 },
+        { phase: "Phase B", name: "CDEA", pct: 1.8 },
+        { phase: "Phase B", name: "Polyquaternium-7 (PQ-7)", pct: 1.5 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 1.9 },
+        { phase: "Phase D", name: "Preservative, Fragrance & Dye", pct: 1.6 }
+      ])},
+      { title: "F8: Aloe Vera Soothing Shower Gel (pH 5.5)", pH: "5.5", note: "Aloe Vera Extract 3% ပါဝင်ပြီး အစိုဓာတ်ထိန်းပေးသော Simple ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 66.3 },
+        { phase: "Phase A", name: "Glycerin", pct: 3.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 14.0 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 8.0 },
+        { phase: "Phase B", name: "APG 0810 / 1214", pct: 2.5 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 1.7 },
+        { phase: "Phase D", name: "Aloe Vera Extract (3%) + Preservative/Scent", pct: 4.5 }
+      ])},
+      { title: "F9: Economy Family Bulk Shower Wash (pH 5.8)", pH: "5.8", note: "အမြှုပ်ကောင်းပြီး ဈေးနှုန်းသင့်တင့်သော စီးပွားဖြစ် Simple ရေချိုးဆပ်ပြာ။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 73.2 },
+        { phase: "Phase A", name: "Glycerin", pct: 2.0 },
+        { phase: "Phase B", name: "SLES 70%", pct: 12.5 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 6.5 },
+        { phase: "Phase B", name: "CDEA", pct: 2.0 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 2.3 },
+        { phase: "Phase D", name: "Preservative, Fragrance & Dye", pct: 1.5 }
+      ])},
+      { title: "F10: Spa Perfume Shower Gel (pH 5.5)", pH: "5.5", note: "ရေမွှေးနံ့သင်းပျံ့ပြီး အမြှုပ်နူးညံ့သော Simple Spa Shower Gel။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 66.9 },
+        { phase: "Phase A", name: "Glycerin", pct: 3.5 },
+        { phase: "Phase B", name: "SLES 70%", pct: 14.5 },
+        { phase: "Phase B", name: "CAPB 30%", pct: 8.0 },
+        { phase: "Phase B", name: "APG 0810 / 1214", pct: 2.5 },
+        { phase: "Phase C", name: "Citric Acid + Sodium Chloride", pct: 1.6 },
+        { phase: "Phase D", name: "Perfume + Preservative & Dye", pct: 3.0 }
+      ])}
+    ];
+
+    const simpleLotion = [
+      { title: "F1: Classic Factory Emulsifying Wax Body Lotion (pH 5.8)", pH: "5.8", note: "Phase A & B ကို 70°C–75°C အပူပေးပြီး Emulsify လုပ်ကာ 40°C အောက်တွင် Phase D ထည့်ပါ။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 75.5 },
+        { phase: "Phase A", name: "Glycerin", pct: 4.0 },
+        { phase: "Phase B", name: "Emulsifying Wax NF", pct: 4.5 },
+        { phase: "Phase B", name: "Cetearyl Alcohol", pct: 1.5 },
+        { phase: "Phase B", name: "CCT Oil / Mineral Oil", pct: 7.0 },
+        { phase: "Phase B", name: "Dimethicone 350", pct: 1.5 },
+        { phase: "Phase D", name: "Niacinamide (Vit B3)", pct: 3.0 },
+        { phase: "Phase D", name: "D-Panthenol", pct: 1.0 },
+        { phase: "Phase D", name: "Preservative & Fragrance", pct: 1.5 }
+      ])},
+      { title: "F2: Lightweight Fast-Absorb Daily Lotion (pH 5.7)", pH: "5.7", note: "စေးကပ်မှုနည်းပြီး လိမ်းပြီးချင်း စိမ့်ဝင်လွယ်သော Simple Lotion။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 77.5 },
+        { phase: "Phase A", name: "Glycerin", pct: 3.5 },
+        { phase: "Phase B", name: "Glyceryl Stearate + PEG-100 Stearate", pct: 3.5 },
+        { phase: "Phase B", name: "Cetyl Alcohol", pct: 1.5 },
+        { phase: "Phase B", name: "CCT Oil", pct: 5.0 },
+        { phase: "Phase B", name: "Isopropyl Myristate (IPM)", pct: 3.0 },
+        { phase: "Phase B", name: "Dimethicone 350", pct: 1.0 },
+        { phase: "Phase D", name: "Niacinamide (Vit B3)", pct: 3.5 },
+        { phase: "Phase D", name: "Preservative & Fragrance", pct: 1.5 }
+      ])},
+      { title: "F3: Rich Moisturizing Cream-Lotion (pH 5.8)", pH: "5.8", note: "အသားအရေ ခြောက်သွေ့သူများအတွက် Oil အချိုးပိုများသော Simple Cream-Lotion။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 70.0 },
+        { phase: "Phase A", name: "Glycerin", pct: 5.0 },
+        { phase: "Phase B", name: "Emulsifying Wax NF", pct: 5.0 },
+        { phase: "Phase B", name: "Cetearyl Alcohol", pct: 2.0 },
+        { phase: "Phase B", name: "CCT Oil / Mineral Oil", pct: 10.5 },
+        { phase: "Phase B", name: "Dimethicone 350", pct: 1.5 },
+        { phase: "Phase D", name: "Niacinamide (Vit B3)", pct: 2.5 },
+        { phase: "Phase D", name: "Preservative & Fragrance", pct: 1.5 }
+      ])},
+      { title: "F4: Goat Milk Nourishing Lotion (pH 5.7)", pH: "5.7", note: "ဆိတ်နို့အဆီအနှစ် 2% နှင့် Glycerin 4% ပါဝင်သော Simple Lotion။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 74.5 },
+        { phase: "Phase A", name: "Glycerin", pct: 4.0 },
+        { phase: "Phase B", name: "Emulsifying Wax NF", pct: 4.5 },
+        { phase: "Phase B", name: "Cetearyl Alcohol", pct: 1.5 },
+        { phase: "Phase B", name: "CCT Oil / Mineral Oil", pct: 7.5 },
+        { phase: "Phase B", name: "Dimethicone 350", pct: 1.5 },
+        { phase: "Phase D", name: "Goat Milk Extract (2%) + Niacinamide (2%)", pct: 4.0 },
+        { phase: "Phase D", name: "Preservative & Milky Scent", pct: 1.5 }
+      ])},
+      { title: "F5: Pomegranate Brightening Body Lotion (pH 5.6)", pH: "5.6", note: "သလဲသီးအဆီအနှစ် 1.5% နှင့် Niacinamide 3% တွဲဖက်ထားသော Simple Lotion။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 75.0 },
+        { phase: "Phase A", name: "Glycerin", pct: 4.0 },
+        { phase: "Phase B", name: "Emulsifying Wax NF", pct: 4.5 },
+        { phase: "Phase B", name: "Cetearyl Alcohol", pct: 1.5 },
+        { phase: "Phase B", name: "CCT Oil", pct: 7.0 },
+        { phase: "Phase B", name: "Dimethicone 350", pct: 1.5 },
+        { phase: "Phase D", name: "Pomegranate Extract (1.5%) + Niacinamide (3%)", pct: 4.5 },
+        { phase: "Phase D", name: "Preservative & Fruity Scent", pct: 1.0 }
+      ])},
+      { title: "F6: Brightening Niacinamide + Arbutin Lotion (pH 5.8)", pH: "5.8", note: "အသားအရေ ကြည်လင်စေရန် Niacinamide 3% + Alpha Arbutin 1% ပါဝင်သည်။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 74.5 },
+        { phase: "Phase A", name: "Glycerin", pct: 4.0 },
+        { phase: "Phase B", name: "Emulsifying Wax NF", pct: 4.5 },
+        { phase: "Phase B", name: "Cetearyl Alcohol", pct: 1.5 },
+        { phase: "Phase B", name: "CCT Oil / Mineral Oil", pct: 7.5 },
+        { phase: "Phase B", name: "Dimethicone 350", pct: 1.5 },
+        { phase: "Phase D", name: "Niacinamide (3%) + Alpha Arbutin (1%)", pct: 4.0 },
+        { phase: "Phase D", name: "Preservative & Fragrance", pct: 1.0 }
+      ])},
+      { title: "F7: Sensitive Soothing Allantoin + B5 Lotion (pH 5.6)", pH: "5.6", note: "Allantoin 0.3% + D-Panthenol 1.5% ဖြင့် နူးညံ့စေသော Simple Lotion။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 75.7 },
+        { phase: "Phase A", name: "Glycerin", pct: 4.5 },
+        { phase: "Phase B", name: "Glyceryl Stearate + PEG-100 Stearate", pct: 4.0 },
+        { phase: "Phase B", name: "Cetearyl Alcohol", pct: 1.5 },
+        { phase: "Phase B", name: "CCT Oil", pct: 6.5 },
+        { phase: "Phase B", name: "Dimethicone 350", pct: 1.5 },
+        { phase: "Phase D", name: "D-Panthenol (1.5%) + Allantoin (0.3%)", pct: 1.8 },
+        { phase: "Phase D", name: "Preservative & Mild Scent", pct: 1.0 }
+      ])},
+      { title: "F8: Economy Commercial Body Lotion (pH 6.0)", pH: "6.0", note: "ကုန်ကျစရိတ်သင့်တင့်ပြီး အရည်အသွေးတည်ငြိမ်သော Simple Body Lotion။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 79.0 },
+        { phase: "Phase A", name: "Glycerin", pct: 3.0 },
+        { phase: "Phase B", name: "Emulsifying Wax NF", pct: 4.0 },
+        { phase: "Phase B", name: "Cetearyl Alcohol", pct: 1.5 },
+        { phase: "Phase B", name: "Mineral Oil", pct: 7.5 },
+        { phase: "Phase B", name: "Dimethicone 350", pct: 1.5 },
+        { phase: "Phase D", name: "Niacinamide (Vit B3)", pct: 2.0 },
+        { phase: "Phase D", name: "Preservative & Fragrance", pct: 1.5 }
+      ])},
+      { title: "F9: Silky Velvet Finish Lotion (pH 5.8)", pH: "5.8", note: "Dimethicone 2% ဖြင့် ချောမွေ့သော အထိအတွေ့ကို ပေးသော Simple Lotion။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 75.5 },
+        { phase: "Phase A", name: "Glycerin", pct: 4.0 },
+        { phase: "Phase B", name: "Emulsifying Wax NF", pct: 4.5 },
+        { phase: "Phase B", name: "Cetearyl Alcohol", pct: 1.5 },
+        { phase: "Phase B", name: "CCT Oil", pct: 7.0 },
+        { phase: "Phase B", name: "Dimethicone 350", pct: 2.0 },
+        { phase: "Phase D", name: "Niacinamide (3%)", pct: 3.0 },
+        { phase: "Phase D", name: "Preservative & Fragrance", pct: 1.5 }
+      ])},
+      { title: "F10: Night Repair Moisturizing Cream (pH 5.7)", pH: "5.7", note: "ညဘက်အတွက် အစိုဓာတ်ပိုမိုထိန်းပေးသော Simple Cream ဖော်မြူလာ။", items: mk([
+        { phase: "Phase A", name: "Deionized Water", pct: 72.5 },
+        { phase: "Phase A", name: "Glycerin", pct: 5.0 },
+        { phase: "Phase B", name: "Emulsifying Wax NF", pct: 5.0 },
+        { phase: "Phase B", name: "Cetearyl Alcohol", pct: 2.0 },
+        { phase: "Phase B", name: "CCT Oil", pct: 8.5 },
+        { phase: "Phase B", name: "Dimethicone 350", pct: 1.5 },
+        { phase: "Phase D", name: "Niacinamide (3%) + D-Panthenol (1.5%) + Vitamin E (0.5%)", pct: 5.0 },
+        { phase: "Phase D", name: "Preservative & Fragrance", pct: 1.5 }
+      ])}
+    ];
+
+    return {
+      "simple-dishwash": { label: "Simple Dishwash Liquid", variants: simpleDishwash },
+      "simple-laundry": { label: "Simple Laundry Liquid (လျှော်မွှေး)", variants: simpleLaundry },
+      "simple-softener": { label: "Simple Fabric Softener (အဝတ်အမွှေးဆီ)", variants: simpleSoftener },
+      "simple-shampoo": { label: "Simple Shampoo", variants: simpleShampoo },
+      "simple-showergel": { label: "Simple Shower Gel / Body Wash", variants: simpleShowerGel },
+      "simple-lotion": { label: "Simple Lotion / Cream", variants: simpleLotion }
+    };
+  }
+
+  // 9 COMMERCIAL PRODUCT LINES x 10 FORMULAS = 90 COMMERCIAL FORMULAS WITH UNIQUE WEIGHTS (g) PER FORMULA
+  function build90CommercialFormulas() {
+    const lines = [
+      {
+        key: "Dishwash", label: "Dishwash Liquid", pH: "7.0",
+        ing1: "Soft / Purified Water", base1: 740,
+        ing2: "Caustic Soda (NaOH 99%)", base2: 11.5,
+        ing3: "LABSA 96%", base3: 80,
+        ing4: "SLES 70%", base4: 95,
+        ing5: "CDEA", base5: 35,
+        ing6: "Sodium Sulfate", base6: 29.5,
+        ing7: "Lemon Scent & Preservative", base7: 9
+      },
+      {
+        key: "Laundry", label: "Laundry / လျှော်မွှေး", pH: "8.0",
+        ing1: "Soft / Purified Water", base1: 690,
+        ing2: "Caustic Soda (NaOH 99%)", base2: 13,
+        ing3: "LABSA 96%", base3: 90,
+        ing4: "SLES 70%", base4: 105,
+        ing5: "AEO-9 (Non-Ionic)", base5: 42,
+        ing6: "Sodium Sulfate", base6: 44,
+        ing7: "Laundry Perfume & Preservative", base7: 16
+      },
+      {
+        key: "Softener", label: "Fabric Softener / အဝတ်အမွှေးဆီ", pH: "3.2",
+        ing1: "Soft / Deionized Water", base1: 912,
+        ing2: "Citric Acid", base2: 1.5,
+        ing3: "Esterquat (90% Cationic)", base3: 62,
+        ing4: "AEO-9 (Non-Ionic)", base4: 5,
+        ing5: "Cetyl Alcohol", base5: 3.5,
+        ing6: "Calcium Chloride (10% Sol)", base6: 4,
+        ing7: "Softener Perfume & Preservative", base7: 12
+      },
+      {
+        key: "Shampoo", label: "Commercial Shampoo", pH: "5.5",
+        ing1: "Deionized Water", base1: 710,
+        ing2: "SLES 70%", base2: 150,
+        ing3: "CAPB 30%", base3: 80,
+        ing4: "CDEA", base4: 20,
+        ing5: "Polyquaternium-7 (PQ-7)", base5: 15,
+        ing6: "Citric Acid + Sodium Chloride", base6: 13,
+        ing7: "D-Panthenol, Scent & Preservative", base7: 12
+      },
+      {
+        key: "ShowerGel", label: "Shower Gel & Body Wash", pH: "5.5",
+        ing1: "Deionized Water", base1: 685,
+        ing2: "Glycerin", base2: 32,
+        ing3: "SLES 70%", base3: 140,
+        ing4: "CAPB 30%", base4: 80,
+        ing5: "APG 0810 / 1214", base5: 30,
+        ing6: "Citric Acid + Sodium Chloride", base6: 17,
+        ing7: "Goat Milk / Pomegranate + Scent/Pres.", base7: 16
+      },
+      {
+        key: "Lotion", label: "Body Lotion & Cream", pH: "5.8",
+        ing1: "Deionized Water", base1: 750,
+        ing2: "Glycerin", base2: 40,
+        ing3: "Emulsifying Wax NF", base3: 45,
+        ing4: "Cetearyl Alcohol", base4: 15,
+        ing5: "CCT Oil / Mineral Oil", base5: 75,
+        ing6: "Dimethicone 350", base6: 15,
+        ing7: "Niacinamide, Panthenol & Preservative", base7: 30
+      },
+      {
+        key: "FaceCare", label: "Facial Wash, Gel & Serum", pH: "5.4",
+        ing1: "Deionized Water", base1: 735,
+        ing2: "Glycerin", base2: 50,
+        ing3: "APG 0810 / 1214", base3: 90,
+        ing4: "CAPB 30%", base4: 60,
+        ing5: "Xanthan Gum", base5: 8,
+        ing6: "Niacinamide", base6: 25,
+        ing7: "Allantoin, Panthenol & Preservative", base7: 32
+      },
+      {
+        key: "HomeCare", label: "Floor, Glass & Toilet Cleaner", pH: "7.5",
+        ing1: "Soft / Purified Water", base1: 880,
+        ing2: "AEO-9 (Non-Ionic)", base2: 45,
+        ing3: "LABSA 96%", base3: 25,
+        ing4: "Caustic Soda (NaOH 99%)", base4: 3.6,
+        ing5: "Sodium Sulfate", base5: 25.4,
+        ing6: "Disodium EDTA", base6: 2,
+        ing7: "Cleaner Scent, Dye & Preservative", base7: 19
+      },
+      {
+        key: "Condiments", label: "Chili, Soy & Vinegar Sauce", pH: "3.8",
+        ing1: "Purified Water / Vinegar Base", base1: 660,
+        ing2: "Chili / Soy / Seasoning Base", base2: 150,
+        ing3: "Sugar / Salt Seasoning", base3: 145,
+        ing4: "Xanthan Gum", base4: 6,
+        ing5: "Citric / Acetic Acid Adjuster", base5: 12,
+        ing6: "Sweetener / Umami Enhancer", base6: 18,
+        ing7: "Food Preservative & Spice Note", base7: 9
+      }
+    ];
+
+    const commercialSpecs = [
+      { code: "01", name: "Standard Retail Market", sMul: 1.00, pMul: 1.00 },
+      { code: "02", name: "Wholesale Bulk Economy", sMul: 0.85, pMul: 0.85 },
+      { code: "03", name: "Concentrated Premium", sMul: 1.25, pMul: 1.30 },
+      { code: "04", name: "Hard-Water Stable", sMul: 1.08, pMul: 1.05 },
+      { code: "05", name: "Extra-Fragrant Long-Lasting", sMul: 1.02, pMul: 1.65 },
+      { code: "06", name: "Mild Sensitive Care", sMul: 0.92, pMul: 1.15 },
+      { code: "07", name: "High-Viscosity Thick Gel", sMul: 1.12, pMul: 1.10 },
+      { code: "08", name: "Crystal Clear Low-Salt", sMul: 1.05, pMul: 1.00 },
+      { code: "09", name: "Herbal Botanical Extract", sMul: 0.98, pMul: 1.45 },
+      { code: "10", name: "Multi-Season Stable", sMul: 1.06, pMul: 1.20 }
+    ];
+
+    const list = [];
+    lines.forEach((ln, lIdx) => {
+      commercialSpecs.forEach((sp, sIdx) => {
+        const codeNum = String(lIdx * 10 + sIdx + 1).padStart(2, "0");
+        const activePct = +(8.5 + ((lIdx * 2.7 + sIdx * 1.9) % 17.5)).toFixed(1);
+
+        // Unique per-formula weights (g) summing cleanly to 1000.00 g
+        const w2 = +(ln.base2 * sp.sMul).toFixed(2);
+        const w3 = +(ln.base3 * sp.sMul + sIdx * 1.5).toFixed(2);
+        const w4 = +(ln.base4 * sp.sMul + (sIdx % 3) * 2.0).toFixed(2);
+        const w5 = +(ln.base5 * sp.sMul + (sIdx % 2) * 1.2).toFixed(2);
+        const w6 = +(ln.base6 * sp.sMul).toFixed(2);
+        const w7 = +(ln.base7 * sp.pMul).toFixed(2);
+        const w1 = Math.max(50, +(1000 - (w2 + w3 + w4 + w5 + w6 + w7)).toFixed(2));
+
+        const items = [
+          { phase: "Phase A", name: ln.ing1, grams: w1, locked: false },
+          { phase: "Phase A", name: ln.ing2, grams: w2, locked: false },
+          { phase: "Phase B", name: ln.ing3, grams: w3, locked: false },
+          { phase: "Phase B", name: ln.ing4, grams: w4, locked: false },
+          { phase: "Phase B", name: ln.ing5, grams: w5, locked: false },
+          { phase: "Phase C", name: ln.ing6, grams: w6, locked: false },
+          { phase: "Phase D", name: ln.ing7, grams: w7, locked: false }
+        ];
+
+        list.push({
+          id: `C${codeNum}`,
+          cat: ln.key,
+          catLabel: ln.label,
+          title: `C${codeNum}: ${ln.label} — ${sp.name}`,
+          pH: ln.pH,
+          estActive: `${activePct}%`,
+          note: `Commercial Formula #${codeNum} (${sp.name}) • Target pH ${ln.pH} • Total 1,000 g Batch`,
+          items
+        });
+      });
+    });
+
+    return list;
+  }
+
+  const commercial90List = build90CommercialFormulas();
+
+  function renderCommercial90() {
+    const q = (document.getElementById("comm90Search").value || "").trim().toLowerCase();
+    const cat = document.getElementById("comm90Category").value;
+
+    const filtered = commercial90List.filter(f => {
+      if (cat !== "ALL" && f.cat !== cat) return false;
+      if (!q) return true;
+      const ingText = f.items.map(i => `${i.name} ${i.grams}g`).join(" ");
+      return `${f.id} ${f.catLabel} ${f.title} ${ingText} ${f.pH}`.toLowerCase().includes(q);
+    });
+
+    document.getElementById("comm90CountBar").textContent =
+      `ပြသနေသော စီးပွားဖြစ် Formula အရေအတွက်: ${filtered.length} / ${commercial90List.length} မျိုး (တစ်ခုချင်းစီ၏ ကုန်ကြမ်း Weight g အသေးစိတ် ပါဝင်သည်)`;
+
+    document.getElementById("comm90Grid").innerHTML = filtered.map(f => {
+      const realIdx = commercial90List.indexOf(f);
+      const totalG = f.items.reduce((s, x) => s + x.grams, 0);
+
+      const ingRowsHtml = f.items.map(it => {
+        const pct = totalG > 0 ? ((it.grams / totalG) * 100).toFixed(1) : "0.0";
+        return `
+          <div class="comm-ing-row">
+            <span><strong>[${it.phase}]</strong> ${it.name}</span>
+            <span class="comm-wt-badge">${it.grams.toFixed(1)} g (${pct}%)</span>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="comm-card">
+          <div>
+            <div class="comm-title">${f.title}</div>
+            <div class="comm-sub">Group: <strong>${f.catLabel}</strong> • Target pH: <strong>${f.pH}</strong> • Est. Active: <strong>${f.estActive}</strong> • Total: <strong>${totalG.toFixed(0)} g</strong></div>
+          </div>
+          <div class="comm-ing">${ingRowsHtml}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span style="font-size:0.73rem; color:var(--muted);">7 Raw Materials • Exact g & %</span>
+            <button type="button" class="btn-primary" onclick="loadCommercialToFormulator(${realIdx})">⚖️ Load to Formulator</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function loadCommercialToFormulator(realIdx) {
+    const f = commercial90List[realIdx];
+    if (!f) return;
+    workingFormulaCatalog[currentProductKey].variants[currentVariantIndex] = {
+      title: f.title,
+      pH: f.pH,
+      note: f.note,
+      items: JSON.parse(JSON.stringify(f.items))
+    };
+    renderVariantButtons();
+    renderFormulaTable();
+
+    const tabs = document.querySelectorAll(".tab-btn");
+    const formulatorBtn = Array.from(tabs).find(b => b.textContent.includes("Simple Formulator"));
+    switchTab("formulator", formulatorBtn || tabs[2]);
+  }
+
+  const defaultFormulaCatalog = buildSimpleChemistFormulas();
+  let workingFormulaCatalog = JSON.parse(JSON.stringify(defaultFormulaCatalog));
+  let ingredientPricesPerKg = JSON.parse(localStorage.getItem("chem_prices_per_kg_v2") || "{}");
+  let savedCustomFormulas = JSON.parse(localStorage.getItem("chem_saved_formulas_v2") || "[]");
+  let batchLogs = JSON.parse(localStorage.getItem("chem_batch_logs_v2") || "[]");
+
+  let currentProductKey = "simple-dishwash";
+  let currentVariantIndex = 0;
+  let inputWeightUnit = "g";
+
+  function getTargetBatchGrams() {
+    const raw = parseFloat(document.getElementById("baseBatchInput").value);
+    if (isNaN(raw) || raw <= 0) return 1000;
+    return document.getElementById("baseBatchUnit").value === "kg" ? raw * 1000 : raw;
+  }
+
+  function setWeightUnit(unit) {
+    inputWeightUnit = unit;
+    document.getElementById("weightUnitG").classList.toggle("active", unit === "g");
+    document.getElementById("weightUnitKg").classList.toggle("active", unit === "kg");
+    renderFormulaTable();
+  }
+
+  function gramsToDisplayWeight(grams) {
+    return inputWeightUnit === "kg" ? +(grams / 1000).toFixed(4) : +grams.toFixed(2);
+  }
+
+  function displayWeightToGrams(val) {
+    const num = parseFloat(val);
+    if (isNaN(num) || num < 0) return 0;
+    return inputWeightUnit === "kg" ? num * 1000 : num;
+  }
+
+  function updateItemWeight(idx, val) {
+    const variant = workingFormulaCatalog[currentProductKey].variants[currentVariantIndex];
+    variant.items[idx].grams = displayWeightToGrams(val);
+    renderFormulaTable();
+  }
+
+  function toggleLockRow(idx) {
+    const variant = workingFormulaCatalog[currentProductKey].variants[currentVariantIndex];
+    variant.items[idx].locked = !variant.items[idx].locked;
+    renderFormulaTable();
+  }
+
+  function autoFillWaterToTarget() {
+    const targetGrams = getTargetBatchGrams();
+    const variant = workingFormulaCatalog[currentProductKey].variants[currentVariantIndex];
+    const waterIdx = variant.items.findIndex(it => it.name.toLowerCase().includes("water"));
+
+    let nonWaterSum = 0;
+    variant.items.forEach((it, i) => {
+      if (i !== waterIdx) nonWaterSum += (parseFloat(it.grams) || 0);
+    });
+
+    const neededWater = Math.max(0, +(targetGrams - nonWaterSum).toFixed(2));
+    if (waterIdx >= 0) {
+      variant.items[waterIdx].grams = neededWater;
+    } else {
+      variant.items.unshift({ phase: "Phase A", name: "Soft / Purified Water", grams: neededWater, locked: false });
+    }
+    renderFormulaTable();
+  }
+
+  function scaleUnlockedToTarget() {
+    const targetGrams = getTargetBatchGrams();
+    const variant = workingFormulaCatalog[currentProductKey].variants[currentVariantIndex];
+    let lockedSum = 0;
+    let unlockedSum = 0;
+
+    variant.items.forEach(it => {
+      const g = parseFloat(it.grams) || 0;
+      if (it.locked) lockedSum += g;
+      else unlockedSum += g;
+    });
+
+    const remainingTarget = Math.max(0, targetGrams - lockedSum);
+    if (unlockedSum <= 0) return;
+    const ratio = remainingTarget / unlockedSum;
+
+    variant.items.forEach(it => {
+      if (!it.locked) {
+        it.grams = +((parseFloat(it.grams) || 0) * ratio).toFixed(2);
+      }
+    });
+    renderFormulaTable();
+  }
+
+  function guessDefaultPricePerKg(name) {
+    if (ingredientPricesPerKg[name] !== undefined) return ingredientPricesPerKg[name];
+    const n = name.toLowerCase();
+    if (n.includes("water")) return 150;
+    if (n.includes("sulfate") || n.includes("chloride") || n.includes("salt")) return 1200;
+    if (n.includes("caustic") || n.includes("citric") || n.includes("lactic")) return 3500;
+    if (n.includes("labsa")) return 4800;
+    if (n.includes("sles")) return 5200;
+    if (n.includes("capb") || n.includes("cdea") || n.includes("aeo-9")) return 5800;
+    if (n.includes("apg") || n.includes("aos")) return 7500;
+    if (n.includes("esterquat")) return 8500;
+    if (n.includes("glycerin") || n.includes("mineral oil")) return 4500;
+    if (n.includes("wax") || n.includes("alcohol") || n.includes("cct") || n.includes("ipm")) return 9500;
+    if (n.includes("niacinamide") || n.includes("panthenol") || n.includes("arbutin") || n.includes("goat milk") || n.includes("pomegranate")) return 28000;
+    if (n.includes("perfume") || n.includes("fragrance") || n.includes("scent")) return 18000;
+    return 5000;
+  }
+
+  function updatePricePerKg(name, val) {
+    const num = parseFloat(val);
+    ingredientPricesPerKg[name] = isNaN(num) || num < 0 ? 0 : num;
+    localStorage.setItem("chem_prices_per_kg_v2", JSON.stringify(ingredientPricesPerKg));
+    renderFormulaTable();
+  }
+
+  function removeIngredientRow(idx) {
+    const variant = workingFormulaCatalog[currentProductKey].variants[currentVariantIndex];
+    if (variant.items.length <= 2) return;
+    variant.items.splice(idx, 1);
+    renderFormulaTable();
+  }
+
+  function addIngredientToFormula() {
+    const phase = document.getElementById("newIngPhase").value.trim() || "Phase D";
+    const name = document.getElementById("newIngName").value.trim();
+    const grams = displayWeightToGrams(document.getElementById("newIngWeight").value);
+    if (!name || grams <= 0) return;
+
+    const variant = workingFormulaCatalog[currentProductKey].variants[currentVariantIndex];
+    variant.items.push({ phase, name, grams: +grams.toFixed(2), locked: false });
+    document.getElementById("newIngName").value = "";
+    document.getElementById("newIngWeight").value = "";
+    renderFormulaTable();
+  }
+
+  function populateDbQuickSelect() {
+    const q = (document.getElementById("dbQuickSearchInput").value || "").trim().toLowerCase();
+    const sel = document.getElementById("dbQuickSelect");
+    const matches = [];
+    for (let i = 0; i < chemicals.length && matches.length < 40; i++) {
+      if (!q || chemicals[i]._searchText.includes(q)) {
+        matches.push({ idx: i, name: chemicals[i].name, cat: chemicals[i].category });
+      }
+    }
+    sel.innerHTML = matches.map(m => `<option value="${m.idx}">${m.name} (${m.cat})</option>`).join("");
+  }
+
+  function addSelectedDbIngredient() {
+    const sel = document.getElementById("dbQuickSelect");
+    const c = chemicals[parseInt(sel.value, 10)];
+    if (!c) return;
+    const phase = document.getElementById("newIngPhase").value.trim() || "Phase D";
+    const enteredG = displayWeightToGrams(document.getElementById("newIngWeight").value);
+    const defaultG = enteredG > 0 ? enteredG : 10;
+
+    const variant = workingFormulaCatalog[currentProductKey].variants[currentVariantIndex];
+    variant.items.push({ phase, name: c.name, grams: +defaultG.toFixed(2), locked: false });
+    document.getElementById("newIngWeight").value = "";
+    renderFormulaTable();
+  }
+
+  function resetCurrentFormula() {
+    workingFormulaCatalog = JSON.parse(JSON.stringify(defaultFormulaCatalog));
+    document.getElementById("baseBatchInput").value = "1000";
+    document.getElementById("baseBatchUnit").value = "g";
+    renderVariantButtons();
+    renderFormulaTable();
+  }
+
+  function saveCustomFormula() {
+    const group = workingFormulaCatalog[currentProductKey];
+    const variant = group.variants[currentVariantIndex];
+    const customName = prompt("ကိုယ်ပိုင်ဖော်မြူလာ အမည် ထည့်ပါ:", `${group.label} - ${variant.title} (Custom)`);
+    if (!customName) return;
+
+    savedCustomFormulas.unshift({
+      id: Date.now(),
+      name: customName.trim(),
+      pH: variant.pH,
+      note: variant.note,
+      items: JSON.parse(JSON.stringify(variant.items))
+    });
+    localStorage.setItem("chem_saved_formulas_v2", JSON.stringify(savedCustomFormulas));
+    renderSavedFormulas();
+  }
+
+  function loadCustomFormula(id) {
+    const found = savedCustomFormulas.find(f => f.id === id);
+    if (!found) return;
+    workingFormulaCatalog[currentProductKey].variants[currentVariantIndex] = {
+      title: found.name,
+      pH: found.pH,
+      note: found.note,
+      items: JSON.parse(JSON.stringify(found.items))
+    };
+    renderVariantButtons();
+    renderFormulaTable();
+  }
+
+  function deleteCustomFormula(id) {
+    savedCustomFormulas = savedCustomFormulas.filter(f => f.id !== id);
+    localStorage.setItem("chem_saved_formulas_v2", JSON.stringify(savedCustomFormulas));
+    renderSavedFormulas();
+  }
+
+  function renderSavedFormulas() {
+    const box = document.getElementById("savedFormulasList");
+    if (!savedCustomFormulas.length) {
+      box.innerHTML = "သိမ်းဆည်းထားသော ကိုယ်ပိုင်ဖော်မြူလာ မရှိသေးပါ။";
+      return;
+    }
+    box.innerHTML = savedCustomFormulas.map(f => {
+      const sumG = f.items.reduce((s, x) => s + (parseFloat(x.grams) || 0), 0);
+      return `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 10px; background:#f8fafc; border:1px solid var(--border); border-radius:8px; margin-bottom:6px; flex-wrap:wrap;">
+          <div><strong>${f.name}</strong> (Total: ${sumG.toFixed(2)} g / ${(sumG / 1000).toFixed(3)} kg • pH ${f.pH})</div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-secondary" onclick="loadCustomFormula(${f.id})">Load</button>
+            <button type="button" class="btn-danger-sm" onclick="deleteCustomFormula(${f.id})">Delete</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function exportAllJsonBackup() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      savedCustomFormulas,
+      ingredientPricesPerKg,
+      batchLogs,
+      packagingSettings: {
+        packCostPerUnit: parseFloat(document.getElementById("packCostPerUnit").value) || 0,
+        overheadPerBatch: parseFloat(document.getElementById("overheadPerBatch").value) || 0,
+        packUnitsInBatch: parseInt(document.getElementById("packUnitsInBatch").value, 10) || 1,
+        markupPct: parseFloat(document.getElementById("markupPct").value) || 30
+      }
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `chemical_handbook_backup_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importJsonBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        if (Array.isArray(data.savedCustomFormulas)) {
+          savedCustomFormulas = data.savedCustomFormulas;
+          localStorage.setItem("chem_saved_formulas_v2", JSON.stringify(savedCustomFormulas));
+        }
+        if (data.ingredientPricesPerKg && typeof data.ingredientPricesPerKg === "object") {
+          ingredientPricesPerKg = data.ingredientPricesPerKg;
+          localStorage.setItem("chem_prices_per_kg_v2", JSON.stringify(ingredientPricesPerKg));
+        }
+        if (Array.isArray(data.batchLogs)) {
+          batchLogs = data.batchLogs;
+          localStorage.setItem("chem_batch_logs_v2", JSON.stringify(batchLogs));
+        }
+        if (data.packagingSettings) {
+          if (data.packagingSettings.packCostPerUnit !== undefined) document.getElementById("packCostPerUnit").value = data.packagingSettings.packCostPerUnit;
+          if (data.packagingSettings.overheadPerBatch !== undefined) document.getElementById("overheadPerBatch").value = data.packagingSettings.overheadPerBatch;
+          if (data.packagingSettings.packUnitsInBatch !== undefined) document.getElementById("packUnitsInBatch").value = data.packagingSettings.packUnitsInBatch;
+          if (data.packagingSettings.markupPct !== undefined) document.getElementById("markupPct").value = data.packagingSettings.markupPct;
+        }
+        renderSavedFormulas();
+        renderBatchLogs();
+        renderFormulaTable();
+        alert("JSON Backup ကို အောင်မြင်စွာ ပြန်လည်ထည့်သွင်းပြီးပါပြီ။");
+      } catch (err) {
+        alert("JSON ဖိုင် ဖတ်မရပါ။ မှန်ကန်သော backup JSON ဖိုင် ဟုတ်မဟုတ် စစ်ဆေးပါ။");
+      }
+      event.target.value = "";
+    };
+    reader.readAsText(file);
+  }
+
+  function exportFormulaCsv() {
+    const curr = document.getElementById("currencySymbol").value;
+    const variant = workingFormulaCatalog[currentProductKey].variants[currentVariantIndex];
+    const totalGrams = variant.items.reduce((acc, it) => acc + (parseFloat(it.grams) || 0), 0);
+    const lines = ["Phase,Ingredient,Weight_g,Weight_kg,Percent,Locked,Price_per_kg_" + curr + ",RM_Cost_" + curr];
+
+    variant.items.forEach(it => {
+      const g = parseFloat(it.grams) || 0;
+      const kg = g / 1000;
+      const pct = totalGrams > 0 ? (g / totalGrams) * 100 : 0;
+      const pKg = guessDefaultPricePerKg(it.name);
+      const cost = kg * pKg;
+      lines.push(`"${it.phase}","${it.name.replace(/"/g, '""')}",${g.toFixed(2)},${kg.toFixed(4)},${pct.toFixed(2)}%,${it.locked ? "YES" : "NO"},${pKg},${cost.toFixed(2)}`);
+    });
+
+    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `simple_formula_${currentProductKey}_F${currentVariantIndex + 1}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function computeLiveSurfactantStats(items, totalGrams) {
+    let pureActiveGrams = 0;
+    let labsaPureGrams = 0;
+
+    items.forEach(it => {
+      const g = parseFloat(it.grams) || 0;
+      const n = it.name.toLowerCase();
+      if (n.includes("sles 70%")) pureActiveGrams += g * 0.70;
+      else if (n.includes("labsa 96%")) {
+        pureActiveGrams += g * 0.96;
+        labsaPureGrams += g * 0.96;
+      } else if (n.includes("capb 30%")) pureActiveGrams += g * 0.30;
+      else if (n.includes("aos 35%")) pureActiveGrams += g * 0.35;
+      else if (n.includes("apg")) pureActiveGrams += g * 0.50;
+      else if (n.includes("cdea")) pureActiveGrams += g * 0.85;
+      else if (n.includes("aeo-9")) pureActiveGrams += g * 0.99;
+      else if (n.includes("esterquat")) pureActiveGrams += g * 0.90;
+    });
+
+    const activePct = totalGrams > 0 ? (pureActiveGrams / totalGrams) * 100 : 0;
+    const molesLabsa = labsaPureGrams / 326.0;
+    const naoh99NeededG = (molesLabsa * 40.0) / 0.99;
+    const tea99NeededG = (molesLabsa * 149.19) / 0.99;
+
+    return { activePct, labsaPureGrams, naoh99NeededG, tea99NeededG };
+  }
+
+  function renderFormulaTable() {
+    const curr = document.getElementById("currencySymbol").value;
+    const markup = parseFloat(document.getElementById("markupPct").value) || 0;
+    const packPerUnit = parseFloat(document.getElementById("packCostPerUnit").value) || 0;
+    const overheadBatch = parseFloat(document.getElementById("overheadPerBatch").value) || 0;
+    const batchUnits = Math.max(1, parseInt(document.getElementById("packUnitsInBatch").value, 10) || 1);
+    const targetGrams = getTargetBatchGrams();
+
+    const group = workingFormulaCatalog[currentProductKey];
+    const variant = group.variants[currentVariantIndex];
+
+    document.getElementById("weightColHeader").textContent =
+      inputWeightUnit === "kg" ? "Weight (kg)" : "Weight (g)";
+
+    document.getElementById("formulaMeta").innerHTML = `
+      <div><strong>${group.label} — ${variant.title}</strong> | Target pH: <strong>${variant.pH}</strong> | Target Batch: <strong>${targetGrams.toFixed(1)} g (${(targetGrams / 1000).toFixed(3)} kg)</strong></div>
+      <div style="margin-top:4px;">${variant.note}</div>
+    `;
+
+    const totalGrams = variant.items.reduce((acc, it) => acc + (parseFloat(it.grams) || 0), 0);
+    let totalRmCost = 0;
+    let totalPct = 0;
+
+    const rows = variant.items.map((item, idx) => {
+      const g = parseFloat(item.grams) || 0;
+      const pct = totalGrams > 0 ? (g / totalGrams) * 100 : 0;
+      const pKg = guessDefaultPricePerKg(item.name);
+      const itemCost = (g / 1000) * pKg;
+      totalRmCost += itemCost;
+      totalPct += pct;
+
+      return `
+        <tr>
+          <td>
+            <button type="button" class="lock-btn ${item.locked ? "locked" : ""}" onclick="toggleLockRow(${idx})" title="Lock/Unlock Weight">
+              ${item.locked ? "🔒" : "🔓"}
+            </button>
+          </td>
+          <td><span class="phase-badge phase-${item.phase.slice(-1).toLowerCase() || "a"}">${item.phase}</span></td>
+          <td>${item.name}</td>
+          <td>
+            <input type="number" class="mini-input" value="${gramsToDisplayWeight(g)}" step="${inputWeightUnit === "kg" ? "0.001" : "0.1"}" min="0" onchange="updateItemWeight(${idx}, this.value)" />
+            <span style="font-size:0.74rem; font-weight:700; color:var(--muted);">${inputWeightUnit}</span>
+          </td>
+          <td><span class="pct-pill">${pct.toFixed(2)}%</span></td>
+          <td><input type="number" class="price-input" value="${pKg}" step="50" min="0" onchange="updatePricePerKg('${item.name.replace(/'/g, "\\'")}', this.value)" /></td>
+          <td><strong>${formatMoney(itemCost, curr)}</strong></td>
+          <td><button type="button" class="btn-danger-sm" onclick="removeIngredientRow(${idx})">✕</button></td>
+        </tr>
+      `;
+    }).join("");
+
+    const liveStats = computeLiveSurfactantStats(variant.items, totalGrams);
+    document.getElementById("liveSurfactantStrip").innerHTML = `
+      <strong>🧪 Live Active Matter: ${liveStats.activePct.toFixed(2)}%</strong>
+      ${liveStats.labsaPureGrams > 0
+        ? ` • <strong>LABSA Stoich Helper:</strong> NaOH 99% ≈ <strong>${liveStats.naoh99NeededG.toFixed(2)} g</strong> (or TEA 99% ≈ <strong>${liveStats.tea99NeededG.toFixed(2)} g</strong>)`
+        : ` • <span>(LABSA မပါသော ဖော်မြူလာ ဖြစ်သည်)</span>`}
+    `;
+
+    const diffG = targetGrams - totalGrams;
+    const diffStatus = Math.abs(diffG) < 0.05
+      ? `<div class="alert-box alert-ok" style="margin-top:0; margin-bottom:10px;">✅ Exact Target Match: Total Weight = <strong>${totalGrams.toFixed(2)} g (${(totalGrams / 1000).toFixed(4)} kg)</strong> • Total = <strong>${totalPct.toFixed(2)}%</strong></div>`
+      : `<div class="alert-box alert-warn" style="margin-top:0; margin-bottom:10px;">⚖️ Current Weight = <strong>${totalGrams.toFixed(2)} g</strong> vs Target <strong>${targetGrams.toFixed(2)} g</strong> (Diff: <strong>${diffG > 0 ? "+" : ""}${diffG.toFixed(2)} g</strong>) — <strong>Auto-Fill Water</strong> နှိပ်၍ ရေကို ချက်ချင်းဖြည့်ညှိနိုင်သည်။</div>`;
+    document.getElementById("weightSummaryAlert").innerHTML = diffStatus;
+
+    const totalPackCost = packPerUnit * batchUnits;
+    const totalBatchCogs = totalRmCost + totalPackCost + overheadBatch;
+    const costPerUnit = totalBatchCogs / batchUnits;
+    const sellPricePerUnit = costPerUnit * (1 + markup / 100);
+    const profitPerUnit = sellPricePerUnit - costPerUnit;
+    const rmCostPerKg = totalGrams > 0 ? (totalRmCost / totalGrams) * 1000 : 0;
+
+    document.getElementById("costKpiGrid").innerHTML = `
+      <div class="kpi-box"><div class="kpi-label">Batch Total Weight</div><div class="kpi-val">${totalGrams.toFixed(1)} g (${(totalGrams / 1000).toFixed(3)} kg)</div></div>
+      <div class="kpi-box"><div class="kpi-label">RM Cost / 1 kg</div><div class="kpi-val">${formatMoney(rmCostPerKg, curr)}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Total Batch COGS (+Pack/OH)</div><div class="kpi-val">${formatMoney(totalBatchCogs, curr)}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Cost / Unit (${batchUnits} units)</div><div class="kpi-val">${formatMoney(costPerUnit, curr)}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Sell / Unit (+${markup}%)</div><div class="kpi-val" style="color:var(--accent);">${formatMoney(sellPricePerUnit, curr)}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Profit / Unit</div><div class="kpi-val" style="color:var(--ok);">+${formatMoney(profitPerUnit, curr)}</div></div>
+    `;
+
+    const totalWeightText = inputWeightUnit === "kg"
+      ? `${(totalGrams / 1000).toFixed(4)} kg`
+      : `${totalGrams.toFixed(2)} g`;
+
+    document.getElementById("formulaTableBody").innerHTML = rows + `
+      <tr style="background:#f1f5f9; font-weight:700;">
+        <td colspan="3">Total RM (ကုန်ကြမ်းစုစုပေါင်း)</td>
+        <td>${totalWeightText}</td>
+        <td><span class="pct-pill">${totalPct.toFixed(2)}%</span></td>
+        <td>—</td>
+        <td>${formatMoney(totalRmCost, curr)}</td>
+        <td>—</td>
+      </tr>
+    `;
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(`tab-${tabId}`).classList.add("active");
+    if (btn) btn.classList.add("active");
+  }
+
+  function switchPcSub(panelId, btn) {
+    document.querySelectorAll(".pc-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".sub-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(panelId).classList.add("active");
+    btn.classList.add("active");
+  }
+
+  function normalizeSearchToken(tok) {
+    if (tok === "cheating" || tok === "chelate" || tok === "chelator") return "chelat";
+    if (tok === "thicken" || tok === "thickener") return "thicken";
+    if (tok === "bind" || tok === "binder") return "bind";
+    if (tok === "emulsify" || tok === "emulsifier" || tok === "emulsion") return "emulsif";
+    if (tok === "preserve" || tok === "preservatives") return "preserv";
+    if (tok === "acids") return "acid";
+    if (tok === "bases" || tok === "alkali" || tok === "alkalis") return "base";
+    if (tok === "sauces" || tok === "foods") return "sauce";
+    if (tok === "surfactants") return "surfactant";
+    if (tok === "nonionic") return "non-ionic";
+    return tok;
+  }
+
+  function scoreChemicalFast(item, q, tokens) {
+    if (!q) return 1;
+    const text = item._searchText;
+    for (let t = 0; t < tokens.length; t++) {
+      if (!text.includes(tokens[t])) return 0;
+    }
+
+    let score = 0;
+    if (item._nameL === q) score += 1000;
+    else if (item._nameL.startsWith(q)) score += 500;
+    else if (item._nameL.includes(q)) score += 250;
+
+    if (item.cas.toLowerCase().includes(q)) score += 220;
+    if (item._catL.includes(q)) score += 180;
+    if (item._inciL.includes(q)) score += 120;
+
+    for (let t = 0; t < tokens.length; t++) {
+      const tok = tokens[t];
+      if (item.cas.toLowerCase().includes(tok)) score += 110;
+      else if (item._catL.includes(tok)) score += 90;
+      else if (item._nameL.startsWith(tok)) score += 80;
+      else if (item._nameL.includes(tok)) score += 40;
+      else if (item._inciL.includes(tok)) score += 20;
+      else score += 5;
+    }
+
+    return score;
+  }
+
+  function scheduleFilterChemicals() {
+    if (searchRafId) cancelAnimationFrame(searchRafId);
+    searchRafId = requestAnimationFrame(filterChemicals);
+  }
+
+  function filterChemicals() {
+    searchRafId = null;
+    const rawQuery = document.getElementById("searchInput").value.trim();
+    const q = rawQuery.toLowerCase();
+    const tokens = q ? q.split(/[\s,၊]+/).filter(Boolean).map(normalizeSearchToken) : [];
+    const cat = document.getElementById("categoryFilter").value;
+    const ph = document.getElementById("phFilter").value;
+    const sortOrder = document.getElementById("sortOrder").value;
+    document.getElementById("clearSearchBtn").style.display = q ? "block" : "none";
+
+    const scored = [];
+    for (let i = 0; i < chemicals.length; i++) {
+      const item = chemicals[i];
+      if (cat !== "ALL" && item.category !== cat) continue;
+      if (selectedLetter !== "ALL" && item._firstLetter !== selectedLetter) continue;
+
+      if (ph === "ACID" && !(item.phMin < 5.5)) continue;
+      if (ph === "NEUTRAL" && !(item.phMax >= 5.5 && item.phMin <= 8.0)) continue;
+      if (ph === "ALKALINE" && !(item.phMax > 8.0)) continue;
+
+      const s = scoreChemicalFast(item, q, tokens);
+      if (s > 0) {
+        scored.push({ item, index: i, score: s });
+      }
+    }
+
+    if (sortOrder === "AZ") {
+      scored.sort((a, b) => a.item._nameL.localeCompare(b.item._nameL) || a.index - b.index);
+    } else if (sortOrder === "ZA") {
+      scored.sort((a, b) => b.item._nameL.localeCompare(a.item._nameL) || a.index - b.index);
+    } else if (q) {
+      scored.sort((a, b) => b.score - a.score || a.index - b.index);
+    }
+
+    document.getElementById("resultCountBar").textContent =
+      `ပြသနေသော ကုန်ကြမ်း အရေအတွက်: ${scored.length} / ${chemicals.length} မျိုး` +
+      (selectedLetter !== "ALL" ? ` [Letter: ${selectedLetter}]` : "") +
+      (scored.length > 100 ? ` (Browser သွက်လက်စေရန် ထိပ်ဆုံး 100 မျိုးကို ချက်ချင်းပြသထားသည်)` : "");
+
+    renderChemicals(scored);
+  }
+
+  function clearSearch() {
+    document.getElementById("searchInput").value = "";
+    selectedLetter = "ALL";
+    renderAzBar();
+    filterChemicals();
+  }
+
+  function renderChemicals(scoredList) {
+    const grid = document.getElementById("chemGrid");
+    if (scoredList.length === 0) {
+      grid.innerHTML = `<div class="info-card" style="grid-column:1/-1; text-align:center;">ရှာဖွေနေသော ဓာတုပစ္စည်း မတွေ့ပါ။ CAS No., A–Z ဘား (သို့မဟုတ်) Filter များကို ပြန်လည်စစ်ဆေးကြည့်ပါ။</div>`;
+      return;
+    }
+
+    const visible = scoredList.slice(0, 100);
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 0; i < visible.length; i++) {
+      const { item, index } = visible[i];
+      const card = document.createElement("div");
+      card.className = "chem-card";
+      card.onclick = () => openModal(index);
+      card.innerHTML = `
+        <div class="chem-header">
+          <div class="chem-name">${item.name}</div>
+          <span class="tag ${item._tagType}">${item.category}</span>
+        </div>
+        <div class="chem-inci">INCI: ${item.inci} • <strong>${item.cas}</strong></div>
+        <div class="ph-bar-wrap">
+          <div class="ph-label-row">
+            <span>pH Stability: ${item.phMin} – ${item.phMax}</span>
+            <span style="color:var(--primary);">အသေးစိတ်ကြည့်ရန် →</span>
+          </div>
+          <div class="ph-track">
+            <div class="ph-range-indicator" style="left:${item._leftPct}%; width:${item._widthPct}%;"></div>
+          </div>
+        </div>
+        <div class="chem-meta">
+          <div><strong>Charge:</strong> ${item.charge} | <strong>Usage:</strong> ${item.dosage}</div>
+          <div><strong>Solubility:</strong> ${item._shortSol}</div>
+        </div>
+      `;
+      fragment.appendChild(card);
+    }
+
+    grid.innerHTML = "";
+    grid.appendChild(fragment);
+  }
+
+  function openModal(index) {
+    const item = chemicals[index];
+    const modalBody = document.getElementById("modalBody");
+    modalBody.innerHTML = `
+      <h2 style="font-size:1.1rem; color:var(--primary-dark); margin-bottom:4px; padding-right:32px;">${item.name}</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">INCI: ${item.inci} | ${item.cas} | ${item.category} (${item.charge})</p>
+      <div class="detail-row"><span class="detail-label">Synonyms & Search Keywords:</span>${item.synonyms || "-"}</div>
+      <div class="detail-row"><span class="detail-label">pH Stability Range (0–14 Scale):</span>pH ${item.phMin} – ${item.phMax}</div>
+      <div class="detail-row"><span class="detail-label">Recommended Dosage:</span>${item.dosage}</div>
+      <div class="detail-row"><span class="detail-label">Solubility & Processing:</span>${item.solubility}</div>
+      <div class="detail-row"><span class="detail-label">Compatible With:</span>${item.compat}</div>
+      <div class="detail-row" style="background:var(--danger-bg); padding:8px; border-radius:8px; margin:6px 0;">
+        <span class="detail-label" style="color:var(--danger);">⚠️ Incompatibility & Warnings:</span>${item.incompat}
+      </div>
+      <div class="detail-row"><span class="detail-label">COA / TDS Quality Specifications:</span>${item.coa}</div>
+      <div class="detail-row" style="border-bottom:none;"><span class="detail-label">Safety, PPE & Storage:</span>${item.safety}</div>
+    `;
+    document.getElementById("detailModal").classList.add("open");
+  }
+
+  function closeModal(e) {
+    if (e.target.id === "detailModal") {
+      document.getElementById("detailModal").classList.remove("open");
+    }
+  }
+
+  function selectProductGroup(groupKey, btn) {
+    currentProductKey = groupKey;
+    currentVariantIndex = 0;
+    document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderVariantButtons();
+    renderFormulaTable();
+  }
+
+  function renderVariantButtons() {
+    const group = workingFormulaCatalog[currentProductKey];
+    const container = document.getElementById("variantButtons");
+    container.innerHTML = group.variants.map((v, idx) => `
+      <button type="button" class="variant-btn ${idx === currentVariantIndex ? 'active' : ''}" onclick="selectVariant(${idx})">
+        Formula ${idx + 1}
+      </button>
+    `).join("");
+  }
+
+  function selectVariant(idx) {
+    currentVariantIndex = idx;
+    renderVariantButtons();
+    renderFormulaTable();
+  }
+
+  function formatMoney(num, curr) {
+    const fixed = curr === "USD" ? num.toFixed(2) : Math.round(num).toLocaleString();
+    return `${fixed} ${curr}`;
+  }
+
+  function calcActiveMatter() {
+    const sUse = parseFloat(document.getElementById("actSlesUse").value) || 0;
+    const sPur = parseFloat(document.getElementById("actSlesPurity").value) || 0;
+    const cUse = parseFloat(document.getElementById("actCapbUse").value) || 0;
+    const cPur = parseFloat(document.getElementById("actCapbPurity").value) || 0;
+    const aUse = parseFloat(document.getElementById("actAosUse").value) || 0;
+    const aPur = parseFloat(document.getElementById("actAosPurity").value) || 0;
+    const pUse = parseFloat(document.getElementById("actApgUse").value) || 0;
+    const pPur = parseFloat(document.getElementById("actApgPurity").value) || 0;
+
+    const actS = (sUse * sPur) / 100;
+    const actC = (cUse * cPur) / 100;
+    const actA = (aUse * aPur) / 100;
+    const actP = (pUse * pPur) / 100;
+    const totalAct = actS + actC + actA + actP;
+
+    document.getElementById("activeMatterResult").innerHTML = `
+      <strong>Total Active Surfactant Matter: ${totalAct.toFixed(2)}%</strong><br>
+      SLES Active: ${actS.toFixed(2)}% | CAPB Active: ${actC.toFixed(2)}% | AOS Active: ${actA.toFixed(2)}% | APG Active: ${actP.toFixed(2)}%
+    `;
+  }
+
+  function calcNeutralization() {
+    const labsaG = parseFloat(document.getElementById("labsaGrams").value) || 0;
+    const labsaAct = (parseFloat(document.getElementById("labsaActive").value) || 0) / 100;
+    const baseType = document.getElementById("baseType").value;
+
+    const pureLabsaG = labsaG * labsaAct;
+    const moles = pureLabsaG / 326.0;
+
+    let basePureG = 0;
+    let baseLabel = "";
+    let actualBaseG = 0;
+
+    if (baseType === "naoh99") {
+      basePureG = moles * 40.0;
+      actualBaseG = basePureG / 0.99;
+      baseLabel = "Caustic Soda Flake/Pearl (99%)";
+    } else if (baseType === "naoh50") {
+      basePureG = moles * 40.0;
+      actualBaseG = basePureG / 0.50;
+      baseLabel = "Caustic Soda Liquid (50%)";
+    } else {
+      basePureG = moles * 149.19;
+      actualBaseG = basePureG / 0.99;
+      baseLabel = "Triethanolamine (TEA 99%)";
+    }
+
+    document.getElementById("neutralizeResult").innerHTML = `
+      <strong>Estimated ${baseLabel} Needed: ${actualBaseG.toFixed(2)} g</strong> (for ${labsaG} g LABSA at ${(labsaAct * 100).toFixed(1)}% active)<br>
+      <span style="font-size:0.78rem;">မှတ်ချက်: Base ကို ရေထဲအရင်ဖျော်ပြီး LABSA ကို ဖြည်းဖြည်းချင်း ထည့်၍ နောက်ဆုံး pH meter/strip ဖြင့် အတိအကျ ညှိပါ။</span>
+    `;
+  }
+
+  function addBatchLog() {
+    const code = document.getElementById("batchCode").value.trim() || `Batch-${batchLogs.length + 1}`;
+    const ph = document.getElementById("batchMeasuredPh").value.trim() || "-";
+    const notes = document.getElementById("batchNotes").value.trim() || "-";
+    const checks = [
+      document.getElementById("qcPhOk").checked ? "pH✓" : "pH!",
+      document.getElementById("qcClarityOk").checked ? "App✓" : "App!",
+      document.getElementById("qcNoSep").checked ? "NoSep✓" : "Sep!",
+      document.getElementById("qcTempOk").checked ? "Stab✓" : "Pending"
+    ].join(" • ");
+
+    batchLogs.unshift({
+      id: Date.now(),
+      date: new Date().toLocaleDateString(),
+      code,
+      ph,
+      checks,
+      notes
+    });
+    localStorage.setItem("chem_batch_logs_v2", JSON.stringify(batchLogs));
+    document.getElementById("batchCode").value = "";
+    document.getElementById("batchMeasuredPh").value = "";
+    document.getElementById("batchNotes").value = "";
+    renderBatchLogs();
+  }
+
+  function deleteBatchLog(id) {
+    batchLogs = batchLogs.filter(b => b.id !== id);
+    localStorage.setItem("chem_batch_logs_v2", JSON.stringify(batchLogs));
+    renderBatchLogs();
+  }
+
+  function renderBatchLogs() {
+    const tbody = document.getElementById("batchLogBody");
+    if (!batchLogs.length) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">Batch မှတ်တမ်း မရှိသေးပါ။</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = batchLogs.map(b => `
+      <tr>
+        <td><strong>${b.code}</strong><br><span style="font-size:0.74rem; color:var(--muted);">${b.date}</span></td>
+        <td><strong>${b.ph}</strong></td>
+        <td style="font-size:0.76rem;">${b.checks}</td>
+        <td>${b.notes}</td>
+        <td><button type="button" class="btn-danger-sm" onclick="deleteBatchLog(${b.id})">✕</button></td>
+      </tr>
+    `).join("");
+  }
+
+  function populateCompatibilityDropdowns5() {
+    const ids = ["compChem1", "compChem2", "compChem3", "compChem4", "compChem5"];
+    const defaultIndices = [0, 3, 4, 6, 7];
+    ids.forEach((id, slotIdx) => {
+      const sel = document.getElementById(id);
+      const frag = document.createDocumentFragment();
+      for (let cIdx = 0; cIdx < chemicals.length; cIdx++) {
+        const c = chemicals[cIdx];
+        frag.appendChild(new Option(`${c.name} [${c.category} | pH ${c.phMin}–${c.phMax}]`, cIdx));
+      }
+      sel.innerHTML = "";
+      sel.appendChild(frag);
+      sel.selectedIndex = defaultIndices[slotIdx] % chemicals.length;
+    });
+  }
+
+  function checkCompatibility5() {
+    const selected = [1, 2, 3, 4, 5].map(n => chemicals[parseInt(document.getElementById(`compChem${n}`).value, 10)]);
+    const ph = parseFloat(document.getElementById("targetPh").value);
+    const resultBox = document.getElementById("compatResult");
+
+    if (isNaN(ph) || ph < 0 || ph > 14) {
+      resultBox.innerHTML = `<div class="alert-box alert-warn">ကျေးဇူးပြု၍ Target pH ကို 0 မှ 14 ကြား မှန်ကန်စွာ ရိုက်ထည့်ပါ။</div>`;
+      return;
+    }
+
+    const issues = [];
+    const warnings = [];
+
+    selected.forEach((c, idx) => {
+      if (ph < c.phMin || ph > c.phMax) {
+        issues.push(`<strong>pH Out of Range (Item ${idx + 1}: ${c.name}):</strong> Target pH ${ph} သည် ၎င်း၏ Stable range (pH ${c.phMin} – ${c.phMax}) ပြင်ပတွင် ရှိနေသည်။`);
+      }
+    });
+
+    for (let i = 0; i < selected.length; i++) {
+      for (let j = i + 1; j < selected.length; j++) {
+        const a = selected[i];
+        const b = selected[j];
+
+        const hasAnionic = a.category === "Anionic Surfactant" || b.category === "Anionic Surfactant";
+        const hasCationic = a.category === "Cationic Surfactant" || b.category === "Cationic Surfactant";
+        if (hasAnionic && hasCationic) {
+          issues.push(`<strong>Anionic + Cationic Precipitation (${a.name} + ${b.name}):</strong> Anionic (-) နှင့် Cationic (+) ဓာတ်ပြုပြီး အနည်ကျ/ပျက်စီးနိုင်သည်။`);
+        }
+
+        const hasCalcium = a.name.includes("Calcium Chloride") || b.name.includes("Calcium Chloride");
+        const hasAnionicOrCarbonate =
+          hasAnionic || a.category === "Home Care" || b.category === "Home Care" ||
+          a.name.includes("Carbonate") || b.name.includes("Carbonate") ||
+          a.name.includes("Sulfate") || b.name.includes("Sulfate");
+        if (hasCalcium && hasAnionicOrCarbonate) {
+          issues.push(`<strong>Calcium Precipitation Risk (${a.name} + ${b.name}):</strong> Calcium ions (Ca2+) သည် Anionic surfactants / Carbonate / Sulfate များနှင့် ဓာတ်ပြုပြီး အနည်ကျစေနိုင်သည်။`);
+        }
+
+        const hasStrongAcid = a.category === "Acid" || b.category === "Acid";
+        const hasBase = a.category === "Base" || b.category === "Base";
+        if (hasStrongAcid && hasBase) {
+          issues.push(`<strong>Acid–Base Reaction Hazard (${a.name} + ${b.name}):</strong> အပူထွက်ခြင်း၊ pH ပြောင်းလဲခြင်း သို့မဟုတ် ဓာတ်ငွေ့ထွက်ခြင်း ဖြစ်ပေါ်နိုင်သည်။`);
+        }
+      }
+    }
+
+    const summaryList = `
+      <div style="margin-bottom:8px; font-size:0.8rem;">
+        <strong>စစ်ဆေးခဲ့သော ပစ္စည်း (၅) မျိုး (Target pH ${ph}):</strong><br>
+        1. ${selected[0].name} | 2. ${selected[1].name} | 3. ${selected[2].name} | 4. ${selected[3].name} | 5. ${selected[4].name}
+      </div>
+    `;
+
+    if (issues.length > 0) {
+      resultBox.innerHTML = `<div class="alert-box alert-danger">${summaryList}<strong>❌ Conflict / pH Instability Detected (${issues.length}):</strong><ul style="margin-left:18px; margin-top:6px;">${issues.map(i => `<li>${i}</li>`).join("")}${warnings.map(w => `<li>${w}</li>`).join("")}</ul></div>`;
+    } else if (warnings.length > 0) {
+      resultBox.innerHTML = `<div class="alert-box alert-warn">${summaryList}<strong>⚠️ Compatible with Caution (${warnings.length}):</strong><ul style="margin-left:18px; margin-top:6px;">${warnings.map(w => `<li>${w}</li>`).join("")}</ul></div>`;
+    } else {
+      resultBox.innerHTML = `<div class="alert-box alert-ok">${summaryList}<strong>✅ All 5 Chemicals Compatible at pH ${ph}:</strong><br>ရွေးချယ်ထားသော ဓာတုပစ္စည်း (၅) မျိုးစလုံးသည် Target pH ${ph} တွင် တည်ငြိမ်မှုရှိပြီး conflict မတွေ့ရှိရပါ။ Phase A–D အစီအစဉ်အတိုင်း စမ်းသပ်နိုင်ပါသည်။</div>`;
+    }
+  }
+
+  function initHandbook() {
+    document.getElementById("totalCountBadge").textContent = `${chemicals.length.toLocaleString()} Items • 60 + 90 Formulas`;
+    renderAzBar();
+    filterChemicals();
+    populateDbQuickSelect();
+    renderVariantButtons();
+    renderFormulaTable();
+    renderSavedFormulas();
+    calcActiveMatter();
+    calcNeutralization();
+    renderBatchLogs();
+    populateCompatibilityDropdowns5();
+    renderCommercial90();
+  }
+
+  initHandbook();
+</script>
+</body>
+</html>
+
